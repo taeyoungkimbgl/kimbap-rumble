@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sql>
+  <select id="select_all">
+    SELECT equipment_id, reduction_ratio
+    FROM equipment_speed
+    ORDER BY equipment_id;
+  </select>
+</sql>

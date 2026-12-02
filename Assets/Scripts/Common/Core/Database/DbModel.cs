@@ -39,7 +39,7 @@ public class DbConfig
     // リトライ回数
     public int ReteryTimes = 3;
     // DBファイルの格納先
-    public string FilePath = "file/DB/";
+    public string FilePath = "database/";
     // DBファイル名
     public string FileName = "sqlite.db";
     // 排他制御のセマフォ取得の待機時間(ミリ秒)

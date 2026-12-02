@@ -1,0 +1,133 @@
+using System;
+using System.Collections.Generic;
+using Scripts.Common.Log;
+using Scripts.Scenes.GameScene.StateMachine;
+using Scripts.Scenes.SystemScene;
+using Scripts.Features.Footer;
+using Scripts.Features.MessagePopup;
+using Scripts.Features.ResultScreen;
+using Scripts.Features.RewardReceipt;
+using VContainer;
+using VContainer.Unity;
+using Scripts.Scenes.GameScene.StateMachine.Service;
+
+namespace Scripts.Scenes.GameScene
+{
+    public class GameScenePresenter : IInitializable, IStartable, IDisposable
+    {
+        [Inject] ILogService _log;
+        [Inject] GameSceneModel _model;
+        [Inject] ISystemSceneService _systemSceneService;
+        [Inject] IGameSceneService _service;
+        [Inject] IStateMachineService _stateMachineService;
+        [Inject] IMessagePopupService _messagePopupService;
+        [Inject] IFooterService _footer;
+        [Inject] GameSceneView _view;
+        [Inject] IResultScreenService _result;
+        [Inject] IRewardReceiptService _receipt;
+
+        public void Initialize()
+        {
+            var settings = _systemSceneService.StartupPlayerSettings;
+            _model.StartupPlayerSettings = settings;
+            _service.SetMute(settings.Mute);
+            _result.PreparationRequested += OnResultPreparationRequested;
+            _systemSceneService.OnlineTimeStatusChanged += OnOnlineTimeStatusChanged;
+            _stateMachineService.ScreenChanging += OnScreenChanging;
+            _stateMachineService.ScreenChanged += OnScreenChanged;
+            _stateMachineService.ScreenChangeFailed += OnScreenChangeFailed;
+            _messagePopupService.VisibilityChanged += SetModalBlocked;
+            SetModalBlocked(_messagePopupService.IsVisible);
+        }
+
+        public void Start()
+        {
+            var operation = _log.BeginOperation("App", "GameScenePresenter.Start",
+                "Initialize", "GameScene");
+            try
+            {
+                _stateMachineService.ChangeGameState(GameStateType.RunInitialize);
+                _stateMachineService.ChangeScreenState(ScreenStateType.Home);
+                operation.Complete();
+            }
+            catch (Exception exception)
+            {
+                operation.Complete("Failed", LogLevelType.ERROR, exception);
+                throw;
+            }
+        }
+
+        public void Dispose()
+        {
+            _result.PreparationRequested -= OnResultPreparationRequested;
+            _systemSceneService.OnlineTimeStatusChanged -= OnOnlineTimeStatusChanged;
+            _stateMachineService.ScreenChanging -= OnScreenChanging;
+            _stateMachineService.ScreenChanged -= OnScreenChanged;
+            _stateMachineService.ScreenChangeFailed -= OnScreenChangeFailed;
+            _messagePopupService.VisibilityChanged -= SetModalBlocked;
+            _footer.DiscardScreen();
+            _messagePopupService.Close();
+        }
+
+        private void OnScreenChanging()
+        {
+            _footer.BeginScreenChange();
+            _messagePopupService.Close();
+        }
+
+        private void OnScreenChanged(ScreenStateType _) => _footer.CompleteScreenChange();
+
+        private void OnScreenChangeFailed(bool previousScreenKept)
+        {
+            if (previousScreenKept)
+            {
+                _footer.CompleteScreenChange();
+                return;
+            }
+
+            _footer.DiscardScreen();
+            _messagePopupService.Close();
+        }
+
+        private void SetModalBlocked(bool blocked)
+        {
+            _footer.SetModalBlocked(blocked);
+            _view.SetModalBlocked(blocked);
+        }
+
+        private void OnResultPreparationRequested(int request, Guid rumbleId, long confirmedUtcSeconds)
+        {
+            RewardReceiptResult receipt;
+            try
+            {
+                receipt = _receipt.Receive(rumbleId, confirmedUtcSeconds);
+            }
+            catch (Exception exception)
+            {
+                _log.Write(LogLevelType.ERROR, "Rewards",
+                    nameof(GameScenePresenter) + "." + nameof(OnResultPreparationRequested),
+                    "ReceiptFailed", $"RumbleId={rumbleId:D}", exception: exception);
+                _result.Fail(request, saveFailed: true);
+                return;
+            }
+
+            _result.Prepare(request, receipt);
+        }
+
+        void OnOnlineTimeStatusChanged(OnlineTimeStatus status)
+        {
+            _log.Write(new LogEntryData
+            {
+                Level = LogLevelType.INFO,
+                Category = "Clock",
+                Source = "GameScenePresenter.OnOnlineTimeStatusChanged",
+                Event = "OnlineTimeStatusChanged",
+                Scene = "GameScene",
+                Attributes = new Dictionary<string, object>
+                {
+                    ["Status"] = status.ToString()
+                }
+            });
+        }
+    }
+}

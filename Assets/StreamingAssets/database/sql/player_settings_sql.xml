@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sql>
+  <select id="select_all">
+    SELECT mute, guide_completed, window_mode, window_width, window_height
+    FROM player_settings
+    WHERE singleton_id = 1
+      AND mute IN (0, 1)
+      AND guide_completed IN (0, 1)
+      AND window_mode IN ('windowed', 'borderless')
+      AND typeof(window_width) = 'integer' AND window_width BETWEEN 1 AND 2147483647
+      AND typeof(window_height) = 'integer' AND window_height BETWEEN 1 AND 2147483647;
+  </select>
+</sql>

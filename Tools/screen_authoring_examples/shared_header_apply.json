@@ -160,12 +160,12 @@
     {
       "op": "addComponent",
       "path": "GameSceneInstaller/ScreenViews/HeaderView",
-      "component": "Scripts.Features.GameScene.Header.HeaderView"
+      "component": "Scripts.Features.Header.HeaderView"
     },
     {
       "op": "setReferences",
       "path": "GameSceneInstaller/ScreenViews/HeaderView",
-      "component": "Scripts.Features.GameScene.Header.HeaderView",
+      "component": "Scripts.Features.Header.HeaderView",
       "references": {
         "_canvas": {
           "path": "Canvases/CanvasHeader",
@@ -184,11 +184,11 @@
     {
       "op": "setReferences",
       "path": "GameSceneInstaller",
-      "component": "Scripts.Features.GameScene.GameSceneInstaller",
+      "component": "Scripts.Scenes.GameScene.GameSceneInstaller",
       "references": {
         "_headerView": {
           "path": "GameSceneInstaller/ScreenViews/HeaderView",
-          "component": "Scripts.Features.GameScene.Header.HeaderView"
+          "component": "Scripts.Features.Header.HeaderView"
         }
       }
     },

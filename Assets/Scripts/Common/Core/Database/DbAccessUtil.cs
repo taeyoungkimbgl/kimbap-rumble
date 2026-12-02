@@ -16,7 +16,7 @@ namespace seiko.framework.bases.db
     {
 
         // SQLファイル格納フォルダパス
-        private static readonly string sqlPath = "file/sql";
+        private static readonly string sqlPath = "database/sql";
 
         /// <summary>
         /// SQL取得

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sql>
+  <select id="select_all">
+    SELECT slot_type, equipment_id
+    FROM photo_default_equipment
+    ORDER BY slot_type;
+  </select>
+</sql>

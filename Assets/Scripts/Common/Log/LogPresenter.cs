@@ -1,23 +1,49 @@
 using System;
-using System.IO;
-using Scripts.Common.Log;
 using UnityEngine;
 using VContainer;
-using VContainer.Unity;
 
-public class LogPresenter : IStartable
+namespace Scripts.Common.Log
 {
-    [Inject] LogModel _model;
-    public void Start()
+    public sealed class LogPresenter : IDisposable
     {
-        _model.DirectoryPath = Path.Combine(Application.persistentDataPath, "File", "Logs");
-        var fileName = DateTime.Now.ToString("yyMMddHHmmss");
-        _model.FilePath = Path.Combine(Application.persistentDataPath, "File", "Logs", $"{fileName}.log");
+        [Inject] ILogService _log;
 
-        Directory.CreateDirectory(_model.DirectoryPath);
-        if (!File.Exists(_model.FilePath))
+        bool _subscribed;
+
+        public void Initialize()
         {
-            using var stream = File.Create(_model.FilePath);
+            if (_subscribed)
+                return;
+
+            _log.Initialize(LogStartupContext.Session);
+            Application.logMessageReceivedThreaded += OnUnityLog;
+            _subscribed = true;
+        }
+
+        public void Dispose()
+        {
+            if (!_subscribed)
+                return;
+
+            Application.logMessageReceivedThreaded -= OnUnityLog;
+            _subscribed = false;
+            _log.Close();
+        }
+
+        void OnUnityLog(string message, string stackTrace, LogType type)
+        {
+            if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert)
+                return;
+
+            _log.Write(new LogEntryData
+            {
+                Level = LogLevelType.ERROR,
+                Category = "Unity",
+                Source = "error",
+                Event = "Received",
+                Detail = message,
+                Exception = stackTrace
+            });
         }
     }
 }

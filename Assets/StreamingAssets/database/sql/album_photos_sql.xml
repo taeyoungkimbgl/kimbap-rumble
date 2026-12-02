@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sql>
+  <select id="select_all">
+    SELECT photo_id, acquired_utc_seconds, weapon_id, shield_id,
+           accessory_id, location_id, photo_variant_id
+    FROM album_photos
+    ORDER BY acquired_utc_seconds DESC, photo_id DESC;
+  </select>
+  <select id="select_id_by_variant">
+    SELECT photo_id FROM album_photos WHERE photo_variant_id = @photo_variant_id;
+  </select>
+  <insert id="insert_first">
+    INSERT INTO album_photos (
+      acquired_utc_seconds, weapon_id, shield_id, accessory_id, location_id, photo_variant_id
+    )
+    SELECT @acquired_utc_seconds, @weapon_id, @shield_id, @accessory_id, @location_id, @photo_variant_id
+    WHERE NOT EXISTS (
+      SELECT 1 FROM album_photos WHERE photo_variant_id = @photo_variant_id
+    );
+  </insert>
+</sql>

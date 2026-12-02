@@ -1,0 +1,131 @@
+{
+  "content_sha256": "77cfb34b04d4d7aa1964753902ffbbbf211bb5ba08e6e3b92e5429ab09939a85",
+  "content_version": 2,
+  "database_sha256": "52f0a25368fa1ad04a143c8957e7a43f164f763bc7566e3dc95f70a03f3b7d69",
+  "generated_at_utc": "2026-11-05T02:57:43Z",
+  "images": {
+    "Images/Accessories/dusty_rose_headband_front.png": "63aa8c474e223307a911cf7b64eaecdae440cec8f5b3666c3baa50a81227100c",
+    "Images/Accessories/olive_headband_front.png": "ec551dd6c17570e8787c1ebea9966b0d233e754c5eb1b025f787743e50966f6d",
+    "Images/Backgrounds/gyeongbokgung_photo_03.png": "53694bf3a57d7e6cf8e47c579b4eb47824006d74ef605c2d851c3afee02633d2",
+    "Images/Backgrounds/gyeongbokgung_photo_04.png": "b060e70491b590d1ebc41767a83ae04e323216e211290977d236f45ccc434590",
+    "Images/Backgrounds/n_seoul_tower_photo_03.png": "04e4d414c3962d4f60f477a80a3cea48b68100233f06c0e6318786e4808e33b9",
+    "Images/Backgrounds/n_seoul_tower_photo_04.png": "31a4bf53865e05b4199a69bd812f2cb07ccca20771c9ea772d2f34395483be13",
+    "Images/Characters/kimbap_default_front.png": "444294ff13d3e6e4ee0b59f3d353b2bf41670aeb9699c12082db323172e19fcc",
+    "Images/Icons/cherry_wood_sword_front_icon_256.png": "93e07d1f60c54277070e5f7e25e18d3b0ba3f2cec4e268ba5146433ddab3fa09",
+    "Images/Icons/cherry_wood_sword_front_icon_512.png": "71e1324d6a7c36d33869fdd2e8136af2058d5c18660dbc34c559fc4b646cfd77",
+    "Images/Icons/dusty_blue_round_shield_front_icon_256.png": "c973d26f9eec0b7bf0a2fb7be795493e6c561b56d6cbb39e5d6f4d78b152e4a5",
+    "Images/Icons/dusty_blue_round_shield_front_icon_512.png": "4dc7aff63e315e9459ddf9617b85b1e20a8e9aa189a22aeeed684bf6e1fdd05d",
+    "Images/Icons/dusty_rose_headband_front_icon_256.png": "dd4c2576b0cea52c412e28283502e577f3c218a1655315f7c4733304fef89b18",
+    "Images/Icons/dusty_rose_headband_front_icon_512.png": "aced0a4f41d208a2b4bf014b3792465932b1bf3f0d24829a9bcdb5edee6f2f75",
+    "Images/Icons/olive_headband_front_icon_256.png": "0bb5ff321961772e472e567335f72dd3f3338b5551bf30571578a33261f53dd4",
+    "Images/Icons/olive_headband_front_icon_512.png": "d5e9f360c0142a6178fc7064f216138748ea91f3136f86ec96d6b6f0ac95f8b5",
+    "Images/Icons/round_shield_front_icon_256.png": "0d5801a5939bd56d7cff0949dbd0760288cf14dbfe405d2d84aaa6002b14b700",
+    "Images/Icons/round_shield_front_icon_512.png": "c3539df192ed7668f3512434e41eebdca037b85d6bbbe3ca3eabcaaf31b9e384",
+    "Images/Icons/wooden_sword_front_icon_256.png": "b11005b4f90b96715b6b28d92520762b65fc87f7962def0264d1e12aaa8754cc",
+    "Images/Icons/wooden_sword_front_icon_512.png": "4517b40683e83c6ce8c2935607fc7ef6e3cdf954a8bc3ceaacf27b85fd3c8d50",
+    "Images/Shields/dusty_blue_round_shield_front.png": "044f7032aebb98900408c834d2bf329ee4c89d72fc628e2531956b057978d93c",
+    "Images/Shields/round_shield_front.png": "604f322fe600451e324441112370c82b1cc7cd14eabd6730a4db543b4e2e2cb9",
+    "Images/Weapons/cherry_wood_sword_front.png": "28472954a3ee2e15cd03b70cc87f93b473220f6e11db8f4d059358cea7f60971",
+    "Images/Weapons/wooden_sword_front.png": "fb00e6bf1dbfe9d2489ca24d405bc24f1d943f51f69042cfe87d895f896be366"
+  },
+  "pack_id": "base",
+  "schema_version": 2,
+  "source_directory": "/Users/tk/CodexUnity/kimbap-rumble-v2/Docs/Specifications/ARC/ARC-12003/Specification",
+  "source_tsv_sha256": {
+    "equipment": "ed18a9b88dc0143de55973aff062ce63d07498dd0397204240fa2e2f1e8aaca4",
+    "equipment_speed": "d25c0b48d8c73e67e6f48bc21c57e9e71554faa0fec96caab12945dbd4d3df18",
+    "locations": "a199f072cb820daf61af8848636eeff381ce56f5ced0cd5a15ec60c0fcfbe341",
+    "master_metadata": "ca742571372b5f78cc8dfc0acbeaaf37b224c826f2379408e4fd898ce347ae13",
+    "photo_default_equipment": "b569c4010a3a856457577705b700323ff077596e91c3a90bd393f198712080fe",
+    "photo_layer_layouts": "5e2f7143d2c0d5507c57591db5b07f9e42f7078653ffb11c7f4c540cba3a2a39",
+    "photo_variants": "0759f10543d3c373136713a26b87be75be08c30a8a7603bd130456aa45e3064f"
+  },
+  "source_type": "tsv",
+  "stage": "M3",
+  "tables": [
+    {
+      "ids": [
+        "base"
+      ],
+      "name": "master_metadata",
+      "row_count": 1,
+      "schema_sql": "CREATE TABLE master_metadata (\n    pack_id TEXT PRIMARY KEY NOT NULL,\n    schema_version INTEGER NOT NULL,\n    content_version INTEGER NOT NULL\n)"
+    },
+    {
+      "ids": [
+        "base:cherry_wood_sword",
+        "base:dusty_blue_round_shield",
+        "base:dusty_rose_headband",
+        "base:olive_headband",
+        "base:round_shield",
+        "base:wooden_sword"
+      ],
+      "name": "equipment",
+      "row_count": 6,
+      "schema_sql": "CREATE TABLE equipment (\n    equipment_id TEXT PRIMARY KEY NOT NULL,\n    slot_type TEXT NOT NULL CHECK (slot_type IN ('weapon', 'shield', 'accessory')),\n    name_key TEXT NOT NULL,\n    home_image_path TEXT NOT NULL,\n    photo_image_path TEXT NOT NULL,\n    list_icon_image_path TEXT NOT NULL,\n    detail_icon_image_path TEXT NOT NULL,\n    is_initial_owned INTEGER NOT NULL CHECK (is_initial_owned IN (0, 1)),\n    sort_order INTEGER NOT NULL\n)"
+    },
+    {
+      "ids": [
+        "base:gyeongbokgung",
+        "base:n_seoul_tower"
+      ],
+      "name": "locations",
+      "row_count": 2,
+      "schema_sql": "CREATE TABLE locations (\n    location_id TEXT PRIMARY KEY NOT NULL,\n    internal_name TEXT NOT NULL,\n    sort_order INTEGER NOT NULL\n)"
+    },
+    {
+      "ids": [
+        "base:gyeongbokgung_photo_03",
+        "base:gyeongbokgung_photo_04",
+        "base:n_seoul_tower_photo_03",
+        "base:n_seoul_tower_photo_04"
+      ],
+      "name": "photo_variants",
+      "row_count": 4,
+      "schema_sql": "CREATE TABLE photo_variants (\n    photo_variant_id TEXT PRIMARY KEY NOT NULL,\n    location_id TEXT NOT NULL REFERENCES locations(location_id),\n    fragment_index INTEGER NOT NULL CHECK (fragment_index BETWEEN 1 AND 4),\n    background_image_path TEXT NOT NULL,\n    character_image_path TEXT NOT NULL,\n    sort_order INTEGER NOT NULL,\n    UNIQUE (location_id, fragment_index)\n)"
+    },
+    {
+      "ids": [
+        "base:gyeongbokgung_photo_03_accessory",
+        "base:gyeongbokgung_photo_03_character",
+        "base:gyeongbokgung_photo_03_shield",
+        "base:gyeongbokgung_photo_03_weapon",
+        "base:gyeongbokgung_photo_04_accessory",
+        "base:gyeongbokgung_photo_04_character",
+        "base:gyeongbokgung_photo_04_shield",
+        "base:gyeongbokgung_photo_04_weapon",
+        "base:n_seoul_tower_photo_03_accessory",
+        "base:n_seoul_tower_photo_03_character",
+        "base:n_seoul_tower_photo_03_shield",
+        "base:n_seoul_tower_photo_03_weapon",
+        "base:n_seoul_tower_photo_04_accessory",
+        "base:n_seoul_tower_photo_04_character",
+        "base:n_seoul_tower_photo_04_shield",
+        "base:n_seoul_tower_photo_04_weapon"
+      ],
+      "name": "photo_layer_layouts",
+      "row_count": 16,
+      "schema_sql": "CREATE TABLE photo_layer_layouts (\n    photo_layer_layout_id TEXT PRIMARY KEY NOT NULL,\n    photo_variant_id TEXT NOT NULL REFERENCES photo_variants(photo_variant_id),\n    layer_type TEXT NOT NULL CHECK (layer_type IN ('character', 'weapon', 'shield', 'accessory')),\n    position_x REAL NOT NULL,\n    position_y REAL NOT NULL,\n    rotation_degrees REAL NOT NULL,\n    scale_x REAL NOT NULL,\n    scale_y REAL NOT NULL,\n    sorting_order INTEGER NOT NULL,\n    UNIQUE (photo_variant_id, layer_type)\n)"
+    },
+    {
+      "ids": [
+        "accessory",
+        "shield",
+        "weapon"
+      ],
+      "name": "photo_default_equipment",
+      "row_count": 3,
+      "schema_sql": "CREATE TABLE photo_default_equipment (\n    slot_type TEXT PRIMARY KEY NOT NULL CHECK (slot_type IN ('weapon', 'shield', 'accessory')),\n    equipment_id TEXT NOT NULL REFERENCES equipment(equipment_id)\n)"
+    },
+    {
+      "ids": [
+        "base:cherry_wood_sword",
+        "base:dusty_blue_round_shield",
+        "base:dusty_rose_headband"
+      ],
+      "name": "equipment_speed",
+      "row_count": 3,
+      "schema_sql": "CREATE TABLE equipment_speed (\n    equipment_id TEXT PRIMARY KEY NOT NULL REFERENCES equipment(equipment_id),\n    reduction_ratio REAL NOT NULL CHECK (reduction_ratio = 0.05)\n)"
+    }
+  ]
+}

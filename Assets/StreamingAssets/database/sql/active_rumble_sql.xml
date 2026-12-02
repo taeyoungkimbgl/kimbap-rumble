@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sql>
+  <insert id="create_tables">
+    CREATE TABLE active_rumble (
+      singleton_id INTEGER PRIMARY KEY CHECK (singleton_id = 1),
+      rumble_id TEXT NOT NULL,
+      started_utc_seconds INTEGER NOT NULL,
+      completes_utc_seconds INTEGER NOT NULL,
+      weapon_id TEXT NOT NULL,
+      shield_id TEXT NOT NULL,
+      accessory_id TEXT NOT NULL,
+      location_id TEXT NOT NULL,
+      photo_variant_id TEXT NOT NULL,
+      received_utc_seconds INTEGER NULL,
+      album_photo_id INTEGER NULL REFERENCES album_photos(photo_id),
+      CHECK ((received_utc_seconds IS NULL) = (album_photo_id IS NULL))
+    );
+    CREATE TABLE active_rumble_rewards (
+      singleton_id INTEGER NOT NULL REFERENCES active_rumble(singleton_id) ON DELETE CASCADE,
+      reward_order INTEGER NOT NULL CHECK (reward_order >= 0),
+      equipment_id TEXT NOT NULL,
+      PRIMARY KEY (singleton_id, reward_order),
+      UNIQUE (singleton_id, equipment_id)
+    );
+  </insert>
+  <select id="uses_legacy_schema">
+    SELECT (EXISTS (SELECT 1 FROM pragma_table_info('active_rumble') WHERE name = 'reward_equipment_id')
+      AND NOT EXISTS (SELECT 1 FROM pragma_table_info('active_rumble') WHERE name = 'rumble_id'))
+      AS uses_legacy_schema;
+  </select>
+  <select id="select_legacy">
+    SELECT started_utc_seconds, completes_utc_seconds, weapon_id, shield_id,
+           accessory_id, location_id, photo_variant_id, reward_equipment_id
+    FROM active_rumble
+    WHERE singleton_id = 1;
+  </select>
+  <update id="rename_legacy">
+    ALTER TABLE active_rumble RENAME TO active_rumble_legacy;
+  </update>
+  <insert id="copy_legacy">
+    INSERT INTO active_rumble (
+      singleton_id, rumble_id, started_utc_seconds, completes_utc_seconds,
+      weapon_id, shield_id, accessory_id, location_id, photo_variant_id
+    )
+    SELECT singleton_id, @rumble_id, started_utc_seconds, completes_utc_seconds,
+           weapon_id, shield_id, accessory_id, location_id, photo_variant_id
+    FROM active_rumble_legacy;
+    INSERT INTO active_rumble_rewards (singleton_id, reward_order, equipment_id)
+    SELECT singleton_id, 0, reward_equipment_id FROM active_rumble_legacy
+    WHERE reward_equipment_id IS NOT NULL;
+    DROP TABLE active_rumble_legacy;
+  </insert>
+  <select id="select_all">
+    SELECT rumble.rumble_id, rumble.started_utc_seconds, rumble.completes_utc_seconds,
+           rumble.weapon_id, rumble.shield_id, rumble.accessory_id, rumble.location_id,
+           rumble.photo_variant_id, rumble.received_utc_seconds, rumble.album_photo_id,
+           reward.equipment_id AS reward_equipment_id
+    FROM active_rumble AS rumble
+    LEFT JOIN active_rumble_rewards AS reward USING (singleton_id)
+    WHERE rumble.singleton_id = 1
+    ORDER BY reward.reward_order;
+  </select>
+  <select id="has_unreceived">
+    SELECT EXISTS (
+      SELECT 1 FROM active_rumble WHERE singleton_id = 1 AND received_utc_seconds IS NULL
+    );
+  </select>
+  <insert id="upsert">
+    INSERT INTO active_rumble (
+      singleton_id, rumble_id, started_utc_seconds, completes_utc_seconds, weapon_id,
+      shield_id, accessory_id, location_id, photo_variant_id, received_utc_seconds, album_photo_id
+    ) VALUES (
+      1, @rumble_id, @started_utc_seconds, @completes_utc_seconds, @weapon_id,
+      @shield_id, @accessory_id, @location_id, @photo_variant_id, @received_utc_seconds, @album_photo_id
+    )
+    ON CONFLICT(singleton_id) DO UPDATE SET
+      rumble_id = excluded.rumble_id,
+      started_utc_seconds = excluded.started_utc_seconds,
+      completes_utc_seconds = excluded.completes_utc_seconds,
+      weapon_id = excluded.weapon_id,
+      shield_id = excluded.shield_id,
+      accessory_id = excluded.accessory_id,
+      location_id = excluded.location_id,
+      photo_variant_id = excluded.photo_variant_id,
+      received_utc_seconds = excluded.received_utc_seconds,
+      album_photo_id = excluded.album_photo_id;
+  </insert>
+  <insert id="insert_reward">
+    INSERT INTO active_rumble_rewards (singleton_id, reward_order, equipment_id)
+    VALUES (1, @reward_order, @equipment_id);
+  </insert>
+  <delete id="delete_rewards">
+    DELETE FROM active_rumble_rewards WHERE singleton_id = 1;
+  </delete>
+  <update id="mark_received">
+    UPDATE active_rumble
+    SET received_utc_seconds = @received_utc_seconds, album_photo_id = @album_photo_id
+    WHERE singleton_id = 1 AND rumble_id = @rumble_id AND received_utc_seconds IS NULL;
+  </update>
+</sql>
