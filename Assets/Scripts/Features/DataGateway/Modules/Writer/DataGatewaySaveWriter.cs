@@ -112,6 +112,14 @@ namespace Scripts.Features.DataGateway.Modules.Writer
             });
         }
 
+        public bool ShortenRumbleCompletion(Guid rumbleId, long completesUtcSeconds)
+        {
+            var changed = false;
+            Execute(transaction => changed = _activeRumbleWriter.ShortenCompletion(
+                rumbleId, completesUtcSeconds, transaction));
+            return changed;
+        }
+
         public (ActiveRumbleData Received, bool Changed) SaveRumbleResult(RumbleResultSaveData result)
         {
             ActiveRumbleData received = null;

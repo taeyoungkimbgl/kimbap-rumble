@@ -5,7 +5,7 @@ using Scripts.Common.Log;
 using Scripts.Features.DataGateway;
 using Scripts.Features.Localization;
 using Scripts.Features.RewardReceipt;
-using Scripts.Scenes.GameScene;
+using Scripts.Features.PhotoComposition;
 using UnityEngine;
 using VContainer;
 using Object = UnityEngine.Object;
@@ -15,7 +15,7 @@ namespace Scripts.Features.ResultScreen
     public sealed class ResultScreenServiceImpl : IResultScreenService, IDisposable
     {
         [Inject] ResultScreenModel _model;
-        [Inject] IGameSceneService _photos;
+        [Inject] IPhotoCompositionService _photos;
         [Inject] IDataGatewayService _data;
         [Inject] ILocalizationService _localization;
         [Inject] ILogService _log;
@@ -75,6 +75,17 @@ namespace Scripts.Features.ResultScreen
                     "ResultPreparationFailed", $"RumbleId={_rumbleId:D}", exception: exception);
                 Fail(request, saveFailed: false);
                 return;
+            }
+
+            try
+            {
+                _photos.EnsureThumbnail(receipt.PhotoVariantId, context.Photo);
+            }
+            catch (Exception exception)
+            {
+                _log.Write(LogLevelType.ERROR, "Photo", nameof(ResultScreenServiceImpl) + "." + nameof(Prepare),
+                    "ThumbnailPreparationFailed",
+                    $"PhotoId={receipt.PhotoId} PhotoVariantId={receipt.PhotoVariantId}", exception: exception);
             }
 
             Complete(request, context);

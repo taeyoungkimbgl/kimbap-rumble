@@ -3,6 +3,7 @@ using System.Threading;
 using Scripts.Common.Core.StateMachine;
 using Scripts.Common.Log;
 using Scripts.Constants;
+using Scripts.Features.Dev;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.HomeScreen;
@@ -28,6 +29,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] ISystemSceneService _time;
         [Inject] IRumbleService _rumble;
         [Inject] IResultScreenService _result;
+        [Inject] IDevService _dev;
 
         private HomeScreenType _homeType;
         private RumbleStatus? _rumbleStatus;
@@ -49,6 +51,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _home.StateRequested += OnStateRequested;
             _home.InventoryRequested += OnInventoryRequested;
             _home.MainActionRequested += OnMainActionRequested;
+            _dev.FinishRumbleRequested += OnFinishRumbleRequested;
             _time.OnlineTimeStatusChanged += OnOnlineTimeStatusChanged;
             _home.Open();
         }
@@ -73,6 +76,8 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _home.StateRequested -= OnStateRequested;
             _home.InventoryRequested -= OnInventoryRequested;
             _home.MainActionRequested -= OnMainActionRequested;
+            _dev.FinishRumbleRequested -= OnFinishRumbleRequested;
+            _dev.SetFinishRumbleAvailable(false);
             _time.OnlineTimeStatusChanged -= OnOnlineTimeStatusChanged;
             _home.Close();
         }
@@ -137,6 +142,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         private void OnHomeChanged()
         {
             var type = _home.Type;
+            _dev.SetFinishRumbleAvailable(type == HomeScreenType.Running && _home.InputEnabled);
             var available = _home.InputEnabled && type != HomeScreenType.Loading
                 && type != HomeScreenType.LoadFailed && type != HomeScreenType.Starting;
             _footer.Apply(new FooterContext(FooterType.Home, "ALBUM", available, OpenAlbum, "SETTINGS", false));
@@ -155,6 +161,37 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _model.InventoryCategory = category;
             _navigation.ChangeScreenState(ScreenStateType.Inventory);
             RecordAction("OpenInventory", $"Category={category} Destination=Inventory");
+        }
+
+        private void OnFinishRumbleRequested()
+        {
+            if (_home.Type != HomeScreenType.Running || !_home.InputEnabled)
+                return;
+
+            var pressedAt = Time.unscaledTimeAsDouble;
+            if (!_time.IsLogicalUtcAvailable)
+            {
+                RefreshStatus();
+                return;
+            }
+
+            try
+            {
+                var utc = _time.GetCurrentLogicalUtcSeconds();
+                if (_rumble.FinishRumbleDebug(utc))
+                {
+                    _nextProgressCheck = pressedAt + 1;
+                    return;
+                }
+            }
+            catch (Exception exception)
+            {
+                _log.Write(LogLevelType.ERROR, "Rumble",
+                    nameof(HomeScreenState) + "." + nameof(OnFinishRumbleRequested),
+                    "EarlyCompletionFailed", exception: exception);
+            }
+
+            RefreshStatus();
         }
 
         private async void OnMainActionRequested()

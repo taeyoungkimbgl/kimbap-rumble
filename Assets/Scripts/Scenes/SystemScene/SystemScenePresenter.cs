@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Scripts.Common.Features.Config;
 using Scripts.Common.Log;
 using Scripts.Features.DataGateway;
 using Scripts.Features.Localization;
@@ -16,6 +17,7 @@ namespace Scripts.Scenes.SystemScene
 {
     public class SystemScenePresenter : IStartable, IDisposable
     {
+        [Inject] ConfigPresenter _configPresenter;
         [Inject] IDataGatewayService _dataGatewayService;
         [Inject] SystemSceneModel _model;
         [Inject] SystemSceneServiceImpl _systemSceneService;
@@ -69,6 +71,9 @@ namespace Scripts.Scenes.SystemScene
                 stage = "Messages";
                 MessageUtil.InstallMessageFile();
                 _localizationService.Initialize(Application.streamingAssetsPath);
+
+                stage = "BootMode";
+                _configPresenter.Initialize();
 
                 stage = "DataGateway";
                 _dataGatewayService.Initialize(

@@ -8,6 +8,7 @@ namespace Scripts.Features.AlbumScreen
     public interface IAlbumScreenService
     {
         event Action Changed;
+        event Action ImagesCleared;
         event Action<int, IReadOnlyList<AlbumPhotoData>> ImagesRequested;
         event Action<long, int> PhotoRequested;
         AlbumScreenType Type { get; }
@@ -19,7 +20,7 @@ namespace Scripts.Features.AlbumScreen
         void Previous();
         void Next();
         void SelectPhoto(long photoId);
-        void SetImage(int request, long photoId, Texture image);
+        bool SetImage(int request, long photoId, Texture image);
         void SetUnavailable(int request, long photoId);
     }
 }

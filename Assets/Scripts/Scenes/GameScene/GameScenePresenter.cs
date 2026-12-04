@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using Scripts.Common.Features.Config;
 using Scripts.Common.Log;
 using Scripts.Scenes.GameScene.StateMachine;
 using Scripts.Scenes.SystemScene;
+using Scripts.Features.Dev;
 using Scripts.Features.Footer;
 using Scripts.Features.MessagePopup;
+using Scripts.Features.PhotoComposition;
 using Scripts.Features.ResultScreen;
 using Scripts.Features.RewardReceipt;
 using VContainer;
@@ -16,15 +19,18 @@ namespace Scripts.Scenes.GameScene
     public class GameScenePresenter : IInitializable, IStartable, IDisposable
     {
         [Inject] ILogService _log;
+        [Inject] IConfigService _configService;
         [Inject] GameSceneModel _model;
         [Inject] ISystemSceneService _systemSceneService;
         [Inject] IGameSceneService _service;
         [Inject] IStateMachineService _stateMachineService;
         [Inject] IMessagePopupService _messagePopupService;
         [Inject] IFooterService _footer;
+        [Inject] IDevService _devService;
         [Inject] GameSceneView _view;
         [Inject] IResultScreenService _result;
         [Inject] IRewardReceiptService _receipt;
+        [Inject] IPhotoCompositionService _photos;
 
         public void Initialize()
         {
@@ -46,9 +52,14 @@ namespace Scripts.Scenes.GameScene
                 "Initialize", "GameScene");
             try
             {
+                var bootMode = _configService.Mode;
                 _stateMachineService.ChangeGameState(GameStateType.RunInitialize);
+                _photos.PrepareOwnedThumbnails();
                 _stateMachineService.ChangeScreenState(ScreenStateType.Home);
-                operation.Complete();
+                operation.Complete(attributes: new Dictionary<string, object>
+                {
+                    ["BootMode"] = bootMode.ToString()
+                });
             }
             catch (Exception exception)
             {
@@ -71,14 +82,20 @@ namespace Scripts.Scenes.GameScene
 
         private void OnScreenChanging()
         {
+            _devService.SetScreenChanging(true);
             _footer.BeginScreenChange();
             _messagePopupService.Close();
         }
 
-        private void OnScreenChanged(ScreenStateType _) => _footer.CompleteScreenChange();
+        private void OnScreenChanged(ScreenStateType _)
+        {
+            _footer.CompleteScreenChange();
+            _devService.SetScreenChanging(false);
+        }
 
         private void OnScreenChangeFailed(bool previousScreenKept)
         {
+            _devService.SetScreenChanging(false);
             if (previousScreenKept)
             {
                 _footer.CompleteScreenChange();
@@ -91,6 +108,7 @@ namespace Scripts.Scenes.GameScene
 
         private void SetModalBlocked(bool blocked)
         {
+            _devService.SetModalBlocked(blocked);
             _footer.SetModalBlocked(blocked);
             _view.SetModalBlocked(blocked);
         }

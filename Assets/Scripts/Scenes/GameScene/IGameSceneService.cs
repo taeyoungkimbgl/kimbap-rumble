@@ -1,5 +1,4 @@
 using Scripts.Features.DataGateway.Data;
-using UnityEngine;
 
 namespace Scripts.Scenes.GameScene
 {
@@ -8,8 +7,6 @@ namespace Scripts.Scenes.GameScene
         PlayerSettingsData StartupPlayerSettings { get; }
         bool Mute { get; }
         void SetMute(bool mute);
-        Texture2D AcquirePhoto(string photoVariantId);
-        void ReleasePhoto(string photoVariantId);
         void CreatePlayer();
         void CreateEnemies();
         void CreateMaps();

@@ -21,6 +21,7 @@ namespace Scripts.Features.Footer
         public bool HasStandardActions => Type == FooterType.Home || Type == FooterType.Inventory
             || Type == FooterType.Result;
         public bool HasSecondAction => Type == FooterType.Home || Type == FooterType.Result;
+        public bool HasPagination => Type == FooterType.Album || Type == FooterType.PhotoDetail;
 
         public FooterContext(FooterType type, string firstLabel = "", bool firstEnabled = false,
             Action firstAction = null, string secondLabel = "", bool secondEnabled = false,

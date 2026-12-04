@@ -7,13 +7,29 @@ namespace Scripts.Common.Features.Config
     {
         public BootType BootType;
         public Enviourment[] Enviourments;
-        public Enviourment GetEnviourment()
+        public (BootType Mode, Enviourment Environment) GetEnviourment()
         {
-            foreach (var item in Enviourments)
+            var mode = BootType;
+            if (!Enum.IsDefined(typeof(BootType), mode))
+                throw new InvalidOperationException($"Invalid boot mode '{mode}'.");
+
+            var environmentId = mode.ToString();
+            Enviourment selected = null;
+            foreach (var environment in Enviourments ?? Array.Empty<Enviourment>())
             {
-                if (item.ID == BootType.ToString()) return item;
+                if (environment?.ID != environmentId)
+                    continue;
+
+                if (selected != null)
+                    throw new InvalidOperationException($"Multiple environments are configured for boot mode '{mode}'.");
+
+                selected = environment;
             }
-            return null;
+
+            if (selected == null)
+                throw new InvalidOperationException($"No environment is configured for boot mode '{mode}'.");
+
+            return (mode, selected);
         }
     }
 

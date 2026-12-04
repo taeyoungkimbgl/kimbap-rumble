@@ -189,6 +189,34 @@ namespace Scripts.Features.DataGateway
             RumbleChanged?.Invoke();
         }
 
+        public bool ShortenRumbleCompletion(Guid rumbleId, long completesUtcSeconds)
+        {
+            var operation = _log.BeginOperation("Rumble", "DataGatewayServiceImpl.ShortenRumbleCompletion",
+                "ShortenCompletion", attributes: new Dictionary<string, object>
+                {
+                    ["DatabasePath"] = _model.SaveDatabasePath,
+                    ["RumbleId"] = rumbleId.ToString("D"),
+                    ["CompletesUtcSeconds"] = completesUtcSeconds
+                });
+            bool changed;
+            try
+            {
+                changed = _saveWriter.ShortenRumbleCompletion(rumbleId, completesUtcSeconds);
+                operation.Complete(changed ? "Succeeded" : "Unchanged",
+                    attributes: new Dictionary<string, object> { ["Transaction"] = "Committed" });
+            }
+            catch (Exception exception)
+            {
+                operation.Complete("Failed", LogLevelType.ERROR, exception);
+                throw;
+            }
+
+            if (changed)
+                RumbleChanged?.Invoke();
+
+            return changed;
+        }
+
         public ActiveRumbleData SaveRumbleResult(RumbleResultSaveData result)
         {
             var operation = _log.BeginOperation("Rewards", "DataGatewayServiceImpl.SaveRumbleResult",

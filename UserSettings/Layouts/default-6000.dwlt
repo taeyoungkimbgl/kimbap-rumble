@@ -595,7 +595,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts/Features/AlbumScreen
+    - Assets/Settings/Scenes
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -605,7 +605,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Scripts/Features/AlbumScreen
+  - Assets/Settings/Scenes
   m_LastFoldersGridSize: 16
   m_LastProjectPath: /Users/tk/UnityProjects/kimbap-rumble
   m_LockTracker:
@@ -614,28 +614,29 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 19856
+    - m_Data: 54814
     m_LastClickedID:
-      m_Data: 19856
+      m_Data: 54814
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 50262
-    - m_Data: 50264
-    - m_Data: 50266
-    - m_Data: 50268
-    - m_Data: 50270
-    - m_Data: 50272
-    - m_Data: 50274
-    - m_Data: 50276
-    - m_Data: 50278
-    - m_Data: 50280
-    - m_Data: 50282
-    - m_Data: 50284
-    - m_Data: 50286
-    - m_Data: 50288
-    - m_Data: 50290
-    - m_Data: 50292
-    - m_Data: 50294
+    - m_Data: 50342
+    - m_Data: 50344
+    - m_Data: 50346
+    - m_Data: 50348
+    - m_Data: 50350
+    - m_Data: 50352
+    - m_Data: 50354
+    - m_Data: 50356
+    - m_Data: 50358
+    - m_Data: 50360
+    - m_Data: 50362
+    - m_Data: 50364
+    - m_Data: 50366
+    - m_Data: 50368
+    - m_Data: 50370
+    - m_Data: 50372
+    - m_Data: 50374
+    - m_Data: 50376
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -668,23 +669,24 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 50262
-    - m_Data: 50264
-    - m_Data: 50266
-    - m_Data: 50268
-    - m_Data: 50270
-    - m_Data: 50272
-    - m_Data: 50274
-    - m_Data: 50276
-    - m_Data: 50278
-    - m_Data: 50280
-    - m_Data: 50282
-    - m_Data: 50284
-    - m_Data: 50286
-    - m_Data: 50288
-    - m_Data: 50290
-    - m_Data: 50292
-    - m_Data: 50294
+    - m_Data: 50342
+    - m_Data: 50344
+    - m_Data: 50346
+    - m_Data: 50348
+    - m_Data: 50350
+    - m_Data: 50352
+    - m_Data: 50354
+    - m_Data: 50356
+    - m_Data: 50358
+    - m_Data: 50360
+    - m_Data: 50362
+    - m_Data: 50364
+    - m_Data: 50366
+    - m_Data: 50368
+    - m_Data: 50370
+    - m_Data: 50372
+    - m_Data: 50374
+    - m_Data: 50376
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -850,7 +852,23 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1516
+      - m_Data: -20854
+      - m_Data: -13898
+      - m_Data: -2586
+      - m_Data: -1326
+      - m_Data: 50046
+      - m_Data: 50088
+      - m_Data: 50780
+      - m_Data: 50812
+      - m_Data: 50844
+      - m_Data: 51038
+      - m_Data: 51116
+      - m_Data: 55188
+      - m_Data: 55878
+      - m_Data: 55896
+      - m_Data: 58212
+      - m_Data: 58902
+      - m_Data: 58920
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 

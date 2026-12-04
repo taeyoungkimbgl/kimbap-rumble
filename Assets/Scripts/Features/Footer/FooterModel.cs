@@ -55,13 +55,13 @@ namespace Scripts.Features.Footer
 
         public void RequestPrevious()
         {
-            if (InputEnabled && Context.Type == FooterType.Album && Context.PreviousEnabled)
+            if (InputEnabled && Context.HasPagination && Context.PreviousEnabled)
                 Context.PreviousAction?.Invoke();
         }
 
         public void RequestNext()
         {
-            if (InputEnabled && Context.Type == FooterType.Album && Context.NextEnabled)
+            if (InputEnabled && Context.HasPagination && Context.NextEnabled)
                 Context.NextAction?.Invoke();
         }
 

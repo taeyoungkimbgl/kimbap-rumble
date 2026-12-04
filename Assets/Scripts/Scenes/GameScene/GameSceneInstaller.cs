@@ -1,3 +1,4 @@
+using Scripts.Features.Dev;
 using Scripts.Features.Header;
 using Scripts.Features.ResultScreen;
 using Scripts.Features.PhotoDetailScreen;
@@ -7,6 +8,7 @@ using Scripts.Features.HomeScreen;
 using Scripts.Features.InventoryScreen;
 using Scripts.Features.Rumble;
 using Scripts.Features.RewardReceipt;
+using Scripts.Features.PhotoComposition;
 using Scripts.Scenes.GameScene.StateMachine;
 using UnityEngine;
 using VContainer;
@@ -24,21 +26,23 @@ namespace Scripts.Scenes.GameScene
         [SerializeField] ResultScreenView _resultScreenView;
         [SerializeField] HeaderView _headerView;
         [SerializeField] FooterView _footerView;
+        [SerializeField] DevView _devView;
 
         protected override void Configure(IContainerBuilder builder)
         {
             StateMachineInstaller.Register(builder);
+            DevInstaller.Register(builder, _devView);
             HeaderInstaller.Register(builder, _headerView);
             FooterInstaller.Register(builder, _footerView);
             RumbleInstaller.Register(builder);
             RewardReceiptInstaller.Register(builder);
+            PhotoCompositionInstaller.Register(builder);
             HomeScreenInstaller.Register(builder, _homeScreenView);
             InventoryScreenInstaller.Register(builder, _inventoryScreenView);
             AlbumScreenInstaller.Register(builder, _albumScreenView);
             PhotoDetailScreenInstaller.Register(builder, _photoDetailScreenView);
             ResultScreenInstaller.Register(builder, _resultScreenView);
 
-            builder.Register<GameSceneFactory>(Lifetime.Singleton);
             builder.Register<IGameSceneService, GameSceneServiceImpl>(Lifetime.Singleton);
 
             builder.RegisterComponent(_view);

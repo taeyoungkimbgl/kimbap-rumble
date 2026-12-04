@@ -23,12 +23,21 @@ namespace Scripts.Features.HomeScreen
         [SerializeField] private TextMeshProUGUI _lockText;
         [SerializeField] private TextMeshProUGUI _statusText;
 
+        private TMP_FontAsset _equipmentFont;
+
         public event Action<EquipmentType> EquipmentRequested;
         public event Action MainActionRequested;
 
         protected override void Awake()
         {
             base.Awake();
+            _equipmentFont = TMP_FontAsset.CreateFontAsset("Arial", "Regular");
+            if (_equipmentFont != null)
+            {
+                foreach (var label in _equipmentNames)
+                    label.font = _equipmentFont;
+            }
+
             foreach (var slot in _slots)
                 slot.SetListener(OnEquipmentClicked);
             _actionButton.onClick.AddListener(OnActionClicked);
@@ -80,10 +89,13 @@ namespace Scripts.Features.HomeScreen
             _statusText.gameObject.SetActive(_statusText.text.Length != 0);
         }
 
+        public void SetEquipmentId(EquipmentType type, string equipmentId)
+            => _slots[(int)type].SetEquipmentId(equipmentId);
+
         public void SetEquipment(EquipmentType type, string equipmentId, string name, Sprite icon)
         {
             var index = (int)type;
-            _slots[index].SetEquipmentId(equipmentId);
+            SetEquipmentId(type, equipmentId);
             _slots[index].SetText(name);
             _slots[index].SetSprite(icon);
             _equipmentIcons[index].enabled = icon != null;
@@ -110,6 +122,8 @@ namespace Scripts.Features.HomeScreen
                 if (slot != null) slot.RemoveAllListeners();
             if (_actionButton != null)
                 _actionButton.onClick.RemoveListener(OnActionClicked);
+            if (_equipmentFont != null)
+                Destroy(_equipmentFont);
         }
     }
 }

@@ -92,6 +92,13 @@
   <delete id="delete_rewards">
     DELETE FROM active_rumble_rewards WHERE singleton_id = 1;
   </delete>
+  <update id="shorten_completion">
+    UPDATE active_rumble
+    SET completes_utc_seconds = @completes_utc_seconds
+    WHERE singleton_id = 1 AND rumble_id = @rumble_id
+      AND received_utc_seconds IS NULL
+      AND completes_utc_seconds > @completes_utc_seconds;
+  </update>
   <update id="mark_received">
     UPDATE active_rumble
     SET received_utc_seconds = @received_utc_seconds, album_photo_id = @album_photo_id

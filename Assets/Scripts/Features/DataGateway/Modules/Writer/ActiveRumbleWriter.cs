@@ -54,6 +54,15 @@ namespace Scripts.Features.DataGateway.Modules.Writer
             }
         }
 
+        public bool ShortenCompletion(Guid rumbleId, long completesUtcSeconds, SqliteTransaction transaction)
+        {
+            return _writer.WriteSave(Catalog, "update", "shorten_completion", new Dictionary<string, object>
+            {
+                ["@rumble_id"] = rumbleId.ToString("D"),
+                ["@completes_utc_seconds"] = completesUtcSeconds
+            }, transaction) == 1;
+        }
+
         public void MarkReceived(Guid rumbleId, long receivedUtcSeconds, long photoId, SqliteTransaction transaction)
         {
             var updated = _writer.WriteSave(Catalog, "update", "mark_received", new Dictionary<string, object>

@@ -19,6 +19,7 @@ namespace Scripts.Features.AlbumScreen
         public int ImageRequest { get; private set; }
         public IReadOnlyList<AlbumPhotoData> PagePhotos { get; private set; } = Array.Empty<AlbumPhotoData>();
         public event Action Changed;
+        public event Action ImagesCleared;
         public event Action<int, IReadOnlyList<AlbumPhotoData>> ImagesRequested;
 
         public void Begin()
@@ -27,6 +28,7 @@ namespace Scripts.Features.AlbumScreen
             Type = AlbumScreenType.Loading;
             ResetImages();
             Changed?.Invoke();
+            ImagesCleared?.Invoke();
         }
 
         public void SetPhotos(IReadOnlyList<AlbumPhotoData> photos, int page)
@@ -58,19 +60,22 @@ namespace Scripts.Features.AlbumScreen
             PagePhotos = page == 0 ? Array.Empty<AlbumPhotoData>()
                 : _photos.Skip((page - 1) * 15).Take(15).ToArray();
             Changed?.Invoke();
+            // Clear every card texture before releasing the previous page.
+            ImagesCleared?.Invoke();
             if (PagePhotos.Count > 0) ImagesRequested?.Invoke(ImageRequest, PagePhotos);
         }
 
         public Texture GetImage(long photoId) => _images.TryGetValue(photoId, out var image) ? image : null;
         public bool IsUnavailable(long photoId) => _unavailable.Contains(photoId);
 
-        public void SetImage(int request, long photoId, Texture image)
+        public bool SetImage(int request, long photoId, Texture image)
         {
             // Page changes and leaving Album invalidate outstanding image responses.
-            if (!IsOpen || request != ImageRequest) return;
+            if (!IsOpen || request != ImageRequest) return false;
             _images[photoId] = image;
             _unavailable.Remove(photoId);
             Changed?.Invoke();
+            return true;
         }
 
         public void SetUnavailable(int request, long photoId)
@@ -86,6 +91,7 @@ namespace Scripts.Features.AlbumScreen
             IsOpen = false;
             ResetImages();
             Changed?.Invoke();
+            ImagesCleared?.Invoke();
         }
 
         private void ResetImages()
@@ -101,6 +107,7 @@ namespace Scripts.Features.AlbumScreen
             IsOpen = false;
             ResetImages();
             Changed = null;
+            ImagesCleared = null;
             ImagesRequested = null;
         }
     }

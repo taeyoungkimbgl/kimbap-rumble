@@ -15,6 +15,8 @@ namespace Scripts.Features.AlbumScreen
         [Inject] AlbumScreenModel _model;
         [Inject] IDataGatewayService _data;
         public event Action Changed { add => _model.Changed += value; remove => _model.Changed -= value; }
+        public event Action ImagesCleared
+        { add => _model.ImagesCleared += value; remove => _model.ImagesCleared -= value; }
         public event Action<int, IReadOnlyList<AlbumPhotoData>> ImagesRequested
         { add => _model.ImagesRequested += value; remove => _model.ImagesRequested -= value; }
         public event Action<long, int> PhotoRequested;
@@ -47,7 +49,7 @@ namespace Scripts.Features.AlbumScreen
                 && _model.PagePhotos.Any(p => p.PhotoId == photoId))
                 PhotoRequested?.Invoke(photoId, Page);
         }
-        public void SetImage(int request, long photoId, Texture image) => _model.SetImage(request, photoId, image);
+        public bool SetImage(int request, long photoId, Texture image) => _model.SetImage(request, photoId, image);
         public void SetUnavailable(int request, long photoId) => _model.SetUnavailable(request, photoId);
     }
 }

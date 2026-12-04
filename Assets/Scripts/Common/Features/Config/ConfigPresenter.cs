@@ -1,19 +1,15 @@
-using UnityEngine;
 using VContainer;
-using VContainer.Unity;
 
 namespace Scripts.Common.Features.Config
 {
-    public class ConfigPresenter : IStartable
+    public class ConfigPresenter
     {
         [Inject] ConfigModel _model;
-        [Inject] ConfigView _view;
-        [Inject] IConfigService _service;
         [Inject] IConfigEnviourment _configEnviourment;
 
-        public void Start()
+        public void Initialize()
         {
-            _model.Enviourment = _configEnviourment.GetEnviourment();
+            _model.Selection ??= _configEnviourment.GetEnviourment();
         }
     }
 }

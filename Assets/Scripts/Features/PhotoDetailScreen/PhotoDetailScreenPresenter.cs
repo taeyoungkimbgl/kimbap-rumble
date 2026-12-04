@@ -1,7 +1,7 @@
 using System;
 using Scripts.Common.Log;
 using Scripts.Features.DataGateway.Data;
-using Scripts.Scenes.GameScene;
+using Scripts.Features.PhotoComposition;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -13,7 +13,7 @@ namespace Scripts.Features.PhotoDetailScreen
         [Inject] PhotoDetailScreenModel _model;
         [Inject] PhotoDetailScreenView _view;
         [Inject] IPhotoDetailScreenService _service;
-        [Inject] IGameSceneService _photos;
+        [Inject] IPhotoCompositionService _photos;
         [Inject] ILogService _log;
 
         private string _photoVariantId;
@@ -49,8 +49,10 @@ namespace Scripts.Features.PhotoDetailScreen
                 return;
             }
 
-            _photoVariantId = photo.PhotoVariantId;
-            _service.SetImage(request, image);
+            if (_service.SetImage(request, image))
+                _photoVariantId = photo.PhotoVariantId;
+            else
+                _photos.ReleasePhoto(photo.PhotoVariantId);
         }
 
         private void Render()

@@ -1,4 +1,3 @@
-using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -13,7 +12,7 @@ namespace Scripts.Common.Features.Config
             builder.RegisterComponent(view.Enviourment).As<IConfigEnviourment>();
             builder.RegisterComponent(view);
             builder.Register<ConfigModel>(Lifetime.Singleton);
-            builder.RegisterEntryPoint<ConfigPresenter>();
+            builder.Register<ConfigPresenter>(Lifetime.Singleton);
         }
     }
 }

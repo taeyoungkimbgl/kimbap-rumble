@@ -35,7 +35,7 @@ namespace Scripts.Features.Footer
         public void Render(FooterContext context, bool inputEnabled)
         {
             var showStandardActions = context?.HasStandardActions == true;
-            var showPagination = context?.Type == FooterType.Album;
+            var showPagination = context?.HasPagination == true;
 
             if (showStandardActions)
             {

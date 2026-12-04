@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Scripts.Common.Log;
+using Scripts.Common.Features.Config;
 using Scripts.Features.DataGateway;
 using Scripts.Features.DataGateway.Data;
 using Scripts.Features.Rumble.Modules;
@@ -14,13 +15,16 @@ namespace Scripts.Features.Rumble
         readonly IDataGatewayService _data;
         readonly RumbleModel _model;
         readonly ILogService _log;
+        readonly IConfigService _config;
         readonly Random _random = new();
 
-        [Inject] public RumbleServiceImpl(IDataGatewayService data, RumbleModel model, ILogService log)
+        [Inject] public RumbleServiceImpl(IDataGatewayService data, RumbleModel model, ILogService log,
+            IConfigService config)
         {
             _data = data;
             _model = model;
             _log = log;
+            _config = config;
             _data.EquippedItemsChanged += ClearPendingStart;
         }
 
@@ -92,6 +96,19 @@ namespace Scripts.Features.Rumble
             _model.LastObservedRumbleId = candidate.RumbleId;
             operation.Complete();
             return (ReadStatus(candidate, confirmedUtcSeconds), false);
+        }
+
+        public bool FinishRumbleDebug(long logicalUtcSeconds)
+        {
+            if (_config.Mode != BootType.Develop)
+                return false;
+
+            var active = _data.ReadActiveRumble();
+            var completesUtcSeconds = logicalUtcSeconds + 1;
+            if (active == null || active.IsReceived || completesUtcSeconds >= active.CompletesUtcSeconds)
+                return false;
+
+            return _data.ShortenRumbleCompletion(active.RumbleId, completesUtcSeconds);
         }
 
         public (Guid RumbleId, long ConfirmedUtcSeconds)? VerifyResult(long confirmedUtcSeconds)

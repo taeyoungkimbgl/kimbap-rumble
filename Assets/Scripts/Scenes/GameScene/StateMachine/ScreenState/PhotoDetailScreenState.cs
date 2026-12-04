@@ -47,6 +47,12 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         private void OnDetailChanged()
         {
             var missing = _detail.Type == PhotoDetailScreenType.Missing;
+            _model.PhotoDetailId = _detail.PhotoId;
+            _footer.Apply(new FooterContext(FooterType.PhotoDetail,
+                pageText: $"{_detail.PhotoNumber} / {_detail.PhotoCount}",
+                pageVisible: !missing && _detail.PhotoNumber > 0,
+                previousEnabled: _detail.CanPrevious, previousAction: _detail.Previous,
+                nextEnabled: _detail.CanNext, nextAction: _detail.Next));
             _header.SetInputEnabled(!missing);
             if (missing)
                 _popup.Show(new MessagePopupContext("Photo unavailable", "We couldn't find this photo in your album.",

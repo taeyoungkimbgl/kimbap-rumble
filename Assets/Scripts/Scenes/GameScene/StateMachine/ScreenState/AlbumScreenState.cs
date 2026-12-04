@@ -1,9 +1,14 @@
+using System;
+using System.Collections.Generic;
 using Scripts.Common.Core.StateMachine;
 using Scripts.Common.Log;
 using Scripts.Features.AlbumScreen;
+using Scripts.Features.DataGateway.Data;
+using Scripts.Features.PhotoComposition;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.MessagePopup;
+using UnityEngine;
 using VContainer;
 using Scripts.Scenes.GameScene.StateMachine.Service;
 
@@ -14,10 +19,12 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IAlbumScreenService _album;
+        [Inject] IPhotoCompositionService _photos;
         [Inject] IMessagePopupService _popup;
         [Inject] IStateMachineService _navigation;
         [Inject] StateMachineModel _model;
         [Inject] ILogService _log;
+        private readonly List<string> _thumbnailVariantIds = new();
         private AlbumScreenType _albumType;
         private int _albumFooterPage;
 
@@ -31,6 +38,8 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _albumType = AlbumScreenType.Loading;
             _albumFooterPage = -1;
             _album.Changed += OnAlbumChanged;
+            _album.ImagesCleared += ReleaseImages;
+            _album.ImagesRequested += OnImagesRequested;
             _album.PhotoRequested += OnAlbumPhotoRequested;
             _album.Open(_model.AlbumPage);
         }
@@ -43,8 +52,42 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _header.SetInputEnabled(false);
             _header.BackRequested -= GoHome;
             _album.Changed -= OnAlbumChanged;
+            _album.ImagesRequested -= OnImagesRequested;
+            _album.ImagesCleared -= ReleaseImages;
             _album.PhotoRequested -= OnAlbumPhotoRequested;
             _album.Close();
+            ReleaseImages();
+        }
+
+        private void OnImagesRequested(int request, IReadOnlyList<AlbumPhotoData> photos)
+        {
+            foreach (var photo in photos)
+            {
+                Texture2D image;
+                try
+                {
+                    image = _photos.AcquireThumbnail(photo.PhotoVariantId);
+                }
+                catch (Exception exception)
+                {
+                    _log.Write(LogLevelType.ERROR, "Photo", nameof(AlbumScreenState) + "." + nameof(OnImagesRequested),
+                        "ThumbnailLoadFailed", $"PhotoId={photo.PhotoId}", exception: exception);
+                    _album.SetUnavailable(request, photo.PhotoId);
+                    continue;
+                }
+
+                if (_album.SetImage(request, photo.PhotoId, image))
+                    _thumbnailVariantIds.Add(photo.PhotoVariantId);
+                else
+                    _photos.ReleaseThumbnail(photo.PhotoVariantId);
+            }
+        }
+
+        private void ReleaseImages()
+        {
+            foreach (var photoVariantId in _thumbnailVariantIds)
+                _photos.ReleaseThumbnail(photoVariantId);
+            _thumbnailVariantIds.Clear();
         }
 
         private void GoHome()

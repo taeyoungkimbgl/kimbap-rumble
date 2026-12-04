@@ -33,6 +33,7 @@ namespace Scripts.Features.DataGateway
 
         void SaveEquippedItem(EquippedItemData item, long? logicalUtcSeconds);
         void SaveActiveRumble(ActiveRumbleData rumble, long logicalUtcSeconds);
+        bool ShortenRumbleCompletion(Guid rumbleId, long completesUtcSeconds);
         ActiveRumbleData SaveRumbleResult(RumbleResultSaveData result);
         void SaveLogicalUtc(long logicalUtcSeconds, long updatedUtcSeconds);
 

@@ -6,6 +6,7 @@ namespace Scripts.Features.Rumble
     {
         RumbleStatus ReadRumbleStatus(long? logicalUtcSeconds);
         (RumbleStatus Status, bool SaveFailed) StartRumble(long confirmedUtcSeconds);
+        bool FinishRumbleDebug(long logicalUtcSeconds);
         (Guid RumbleId, long ConfirmedUtcSeconds)? VerifyResult(long confirmedUtcSeconds);
     }
 }

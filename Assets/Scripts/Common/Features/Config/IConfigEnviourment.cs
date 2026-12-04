@@ -1,9 +1,7 @@
-using UnityEngine;
-
 namespace Scripts.Common.Features.Config
 {
     public interface IConfigEnviourment
     {
-        Enviourment GetEnviourment();
+        (BootType Mode, Enviourment Environment) GetEnviourment();
     }
 }

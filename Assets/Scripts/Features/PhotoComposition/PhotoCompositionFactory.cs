@@ -7,9 +7,9 @@ using UnityEngine;
 using VContainer;
 using Object = UnityEngine.Object;
 
-namespace Scripts.Scenes.GameScene
+namespace Scripts.Features.PhotoComposition
 {
-    public sealed class GameSceneFactory
+    public sealed class PhotoCompositionFactory
     {
         private const int Width = 1600;
         private const int Height = 1000;
