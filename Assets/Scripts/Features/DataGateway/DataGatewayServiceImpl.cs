@@ -36,6 +36,8 @@ namespace Scripts.Features.DataGateway
         public event Action EquippedItemsChanged;
         public event Action RumbleChanged;
 
+        public bool IsInitialized => _model.IsInitialized;
+
         public void Initialize(string streamingAssetsPath, string persistentDataPath)
         {
             var operation = _log.BeginOperation("Data", "DataGatewayServiceImpl.Initialize",
@@ -48,12 +50,9 @@ namespace Scripts.Features.DataGateway
             try
             {
                 CloseConnections("Reinitialize", operation.OperationId, stage);
-                _model.SetPaths(streamingAssetsPath, persistentDataPath);
-                stage = "OpenMaster";
-                _model.OpenMasterConnection();
-                ExecuteConnectionSql(_model.MasterConnection, "enable_foreign_keys");
-                stage = "ValidateMaster";
-                var masterMetadata = ValidateMaster(operation.OperationId);
+                _model.SetMasterPaths(streamingAssetsPath);
+                _model.SetSavePath(persistentDataPath);
+                var masterMetadata = OpenAndValidateMaster(operation.OperationId, ref stage);
 
                 stage = "PrepareSave";
                 var createdSave = !File.Exists(_model.SaveDatabasePath) && TryCreateSave(masterMetadata);
@@ -93,20 +92,10 @@ namespace Scripts.Features.DataGateway
             }
             catch (Exception exception)
             {
-                Exception failure = exception;
-                try
-                {
-                    CloseConnections("InitializationFailed", operation.OperationId, stage);
-                }
-                catch (Exception cleanupException)
-                {
-                    failure = new AggregateException(exception, cleanupException);
-                }
-
                 var path = stage is "OpenMaster" or "ValidateMaster"
                     ? _model.MasterDatabasePath
                     : _model.SaveDatabasePath;
-                throw new DataGatewayException($"Database initialization failed at {stage}: {path}", failure, stage);
+                throw CreateInitializationFailure(exception, operation.OperationId, stage, path);
             }
         }
 
@@ -299,6 +288,22 @@ namespace Scripts.Features.DataGateway
             CloseConnections("Dispose");
         }
 
+        DataGatewayException CreateInitializationFailure(Exception exception, string operationId, string stage,
+            string path)
+        {
+            Exception failure = exception;
+            try
+            {
+                CloseConnections("InitializationFailed", operationId, stage);
+            }
+            catch (Exception cleanupException)
+            {
+                failure = new AggregateException(exception, cleanupException);
+            }
+
+            return new DataGatewayException($"Database initialization failed at {stage}: {path}", failure, stage);
+        }
+
         void CloseConnections(string reason, string operationId = null, string stage = null)
         {
             var master = _model.MasterConnection;
@@ -392,6 +397,15 @@ namespace Scripts.Features.DataGateway
             _playerSettingsReader.Read();
             ValidateSaveReferences(legacyRumble, transaction);
             return metadata;
+        }
+
+        MasterMetadataData OpenAndValidateMaster(string operationId, ref string stage)
+        {
+            stage = "OpenMaster";
+            _model.OpenMasterConnection();
+            ExecuteConnectionSql(_model.MasterConnection, "enable_foreign_keys");
+            stage = "ValidateMaster";
+            return ValidateMaster(operationId);
         }
 
         MasterMetadataData ValidateMaster(string operationId)

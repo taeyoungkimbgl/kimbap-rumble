@@ -1,115 +1,89 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
-using Scripts.Features.DataGateway;
+using Scripts.Common.Features.Config;
 using Scripts.Common.Log;
-using VContainer;
+using Scripts.Features.DataGateway;
 using Scripts.Features.DataGateway.Data;
-using Scripts.Scenes.SystemScene.Modules;
+using Scripts.Features.Localization;
+using Scripts.Features.OnlineTime;
+using Scripts.Scenes.GameScene;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using VContainer;
+using VContainer.Unity;
 
 namespace Scripts.Scenes.SystemScene
 {
     public class SystemSceneServiceImpl : ISystemSceneService
     {
-        [Inject] ILogService _log;
+        const string GameScenePath = "Assets/Scenes/GameScene.unity";
 
         [Inject] SystemSceneModel _model;
-        [Inject] IDataGatewayService _dataGatewayService;
-        [Inject] NtpTimeReader _ntpTimeReader;
-
-        (DateTimeOffset Utc, double MonotonicSeconds)? _onlineTimeReference;
-        int _refreshRequest;
+        [Inject] IConfigService _config;
+        [Inject] ILocalizationService _localization;
+        [Inject] IDataGatewayService _dataGateway;
+        [Inject] IOnlineTimeService _onlineTime;
+        [Inject] LifetimeScope _scope;
+        [Inject] CancellationTokenSource _scopeLifetime;
+        [Inject] ILogService _log;
 
         public PlayerSettingsData StartupPlayerSettings => _model.StartupPlayerSettings
             ?? throw new InvalidOperationException("Player settings have not been restored.");
 
-        public event Action<OnlineTimeStatus> OnlineTimeStatusChanged;
-
-        public OnlineTimeStatus TimeStatus { get; private set; }
-        public bool IsLogicalUtcAvailable => TimeStatus == OnlineTimeStatus.Confirmed;
-
-        public async Task<bool> RefreshOnlineUtcAsync(CancellationToken cancellationToken)
+        public async Task PrepareGameAsync(CancellationToken cancellationToken)
         {
+            _ = _config.Mode;
+            if (!_localization.IsInitialized)
+                throw new InvalidOperationException("Localization has not been initialized.");
+
+            var settings = _dataGateway.ReadPlayerSettings();
+            var confirmed = await _onlineTime.RefreshOnlineUtcAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
-            var request = ++_refreshRequest;
-            _onlineTimeReference = null;
-            SetTimeStatus(OnlineTimeStatus.Checking);
+            if (confirmed)
+                _onlineTime.SaveLogicalUtc();
 
-            var operation = _log.BeginOperation("Clock", "SystemSceneServiceImpl.RefreshOnlineUtcAsync",
-                "OnlineTime", "SystemScene");
-            (DateTimeOffset Utc, double MonotonicSeconds) reference;
+            _model.StartupPlayerSettings = settings;
+        }
 
+        public async Task LoadGameSceneAsync(CancellationToken cancellationToken)
+        {
+            var operation = SceneManager.LoadSceneAsync(GameScenePath, LoadSceneMode.Single)
+                ?? throw new InvalidOperationException($"Could not start loading '{GameScenePath}'.");
+            await Awaitable.FromAsyncOperation(operation, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var scene = SceneManager.GetSceneByPath(GameScenePath);
+            if (!scene.isLoaded)
+                throw new InvalidOperationException($"Scene '{GameScenePath}' did not load.");
+
+            var gameScope = LifetimeScope.Find<GameSceneInstaller>(scene);
+            if (gameScope == null || gameScope.Container == null || gameScope.Parent != _scope)
+                throw new InvalidOperationException("GameScene did not inherit the SystemScene scope.");
+        }
+
+        public void SaveLogicalUtcOnPause() => SaveLogicalUtc("Pause");
+
+        public Task RefreshOnlineTimeOnResumeAsync() => _onlineTime.RefreshOnlineUtcAsync(CancellationToken.None);
+
+        public void Shutdown()
+        {
+            _scopeLifetime.Cancel();
+            SaveLogicalUtc("Shutdown");
+        }
+
+        void SaveLogicalUtc(string operationName)
+        {
+            var operation = _log.BeginOperation("Clock", nameof(SystemSceneServiceImpl), operationName, "SystemScene");
             try
             {
-                reference = await _ntpTimeReader.GetOnlineUtcAsync(cancellationToken);
-                cancellationToken.ThrowIfCancellationRequested();
-            }
-            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-            {
-                if (request == _refreshRequest)
-                    SetTimeStatus(OnlineTimeStatus.Unconfirmed);
-                operation.Complete("Cancelled");
-                throw;
+                var saved = _dataGateway.IsInitialized && _onlineTime.SaveLogicalUtc();
+                operation.Complete(saved ? "Succeeded" : "Skipped");
             }
             catch (Exception exception)
             {
-                operation.Complete("Failed", LogLevelType.WARN, exception, new Dictionary<string, object>
-                {
-                    ["Reason"] = exception.Message
-                });
-                if (request == _refreshRequest)
-                    SetTimeStatus(OnlineTimeStatus.Unconfirmed);
-                return false;
+                operation.Complete("Failed", LogLevelType.ERROR, exception);
             }
-
-            if (request != _refreshRequest)
-            {
-                operation.Complete("Superseded", LogLevelType.DEBUG);
-                return false;
-            }
-
-            _onlineTimeReference = reference;
-            operation.Complete(attributes: new Dictionary<string, object>
-            {
-                ["Utc"] = reference.Utc.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)
-            });
-            SetTimeStatus(OnlineTimeStatus.Confirmed);
-            return true;
-        }
-
-        public long GetCurrentLogicalUtcSeconds()
-        {
-            var (utc, receivedAt) = _onlineTimeReference
-                ?? throw new InvalidOperationException("Online time has not been confirmed.");
-            return utc.AddSeconds(_ntpTimeReader.GetMonotonicSeconds() - receivedAt).ToUnixTimeSeconds();
-        }
-
-        public bool SaveLogicalUtc()
-        {
-            if (!IsLogicalUtcAvailable)
-                return false;
-
-            var utcSeconds = GetCurrentLogicalUtcSeconds();
-            _dataGatewayService.SaveLogicalUtc(utcSeconds, utcSeconds);
-            return true;
-        }
-
-        internal void ResetOnlineTime()
-        {
-            _refreshRequest++;
-            _onlineTimeReference = null;
-            SetTimeStatus(OnlineTimeStatus.Unconfirmed);
-        }
-
-        void SetTimeStatus(OnlineTimeStatus status)
-        {
-            if (TimeStatus == status)
-                return;
-
-            TimeStatus = status;
-            OnlineTimeStatusChanged?.Invoke(status);
         }
     }
 }

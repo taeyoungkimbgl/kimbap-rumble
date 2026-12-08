@@ -1,13 +1,13 @@
 using System;
 
-namespace Scripts.Features.MessagePopup
+namespace Scripts.Features.CommonPopup
 {
-    public sealed class MessagePopupPresenter : IDisposable
+    public sealed class CommonPopupPresenter : IDisposable
     {
-        private readonly MessagePopupModel _model;
-        private readonly MessagePopupView _view;
+        private readonly CommonPopupModel _model;
+        private readonly CommonPopupView _view;
 
-        public MessagePopupPresenter(MessagePopupModel model, MessagePopupView view)
+        public CommonPopupPresenter(CommonPopupModel model, CommonPopupView view)
         {
             _model = model;
             _view = view;
@@ -18,6 +18,7 @@ namespace Scripts.Features.MessagePopup
             _model.Changed += Render;
             _view.LeftClicked += _model.RequestLeft;
             _view.RightClicked += _model.RequestRight;
+            _view.MuteClicked += _model.RequestMute;
             Render();
         }
 
@@ -26,6 +27,7 @@ namespace Scripts.Features.MessagePopup
             _model.Changed -= Render;
             _view.LeftClicked -= _model.RequestLeft;
             _view.RightClicked -= _model.RequestRight;
+            _view.MuteClicked -= _model.RequestMute;
         }
 
         private void Render() => _view.Render(_model.Context, _model.LeftEnabled, _model.RightEnabled);

@@ -3,7 +3,7 @@ using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.PhotoDetailScreen;
 using Scripts.Features.ResultScreen;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.CommonPopup;
 using VContainer;
 using Scripts.Scenes.GameScene.StateMachine.Service;
 
@@ -15,7 +15,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] IFooterService _footer;
         [Inject] IPhotoDetailScreenService _detail;
         [Inject] IResultScreenService _result;
-        [Inject] IMessagePopupService _popup;
+        [Inject] ICommonPopupService _popup;
         [Inject] IStateMachineService _navigation;
         [Inject] StateMachineModel _model;
 

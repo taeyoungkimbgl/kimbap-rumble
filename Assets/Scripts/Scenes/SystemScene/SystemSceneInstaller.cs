@@ -1,11 +1,13 @@
 using System;
+using System.Threading;
 using Scripts.Common.Core.RestApi;
 using Scripts.Common.Features.Config;
 using Scripts.Common.Log;
 using Scripts.Features.DataGateway;
 using Scripts.Features.Localization;
-using Scripts.Features.MessagePopup;
-using Scripts.Scenes.SystemScene.Modules;
+using Scripts.Features.CommonPopup;
+using Scripts.Features.OnlineTime;
+using Scripts.Scenes.SystemScene.StateMachine;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -15,44 +17,58 @@ namespace Scripts.Scenes.SystemScene
     public class SystemSceneInstaller : LifetimeScope
     {
         [SerializeField] SystemSceneView _view;
-        [SerializeField] MessagePopupView _messagePopupView;
+        [SerializeField] CommonPopupView _commonPopupView;
         [SerializeField] ConfigView _configView;
         [SerializeField] RestApiView _restApiView;
         [SerializeField] Scripts.Common.Log.LogConfig _logConfig = new();
 
-        MessagePopupInstaller _messagePopup;
-        SystemScenePresenter _presenter;
+        CommonPopupInstaller _commonPopup;
 
         protected override void Awake()
         {
             base.Awake();
             DontDestroyOnLoad(gameObject);
-            _messagePopup = new MessagePopupInstaller(_messagePopupView);
-            _view.InitializeStartupFailure(_messagePopup.Service, RetryStartup, QuitStartup);
+            _commonPopup = new CommonPopupInstaller(_commonPopupView);
+            _view.InitializeStartupFailure(_commonPopup.Service, QuitStartup);
             BuildSharedScope();
         }
 
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.Register<SystemSceneServiceImpl>(Lifetime.Singleton).As<ISystemSceneService>().AsSelf();
-            builder.Register<NtpTimeReader>(Lifetime.Singleton);
-            builder.Register<LocalizationServiceImpl>(Lifetime.Singleton).As<ILocalizationService>().AsSelf();
+            builder.Register(_ => new CancellationTokenSource(), Lifetime.Singleton);
+            builder.Register<ISystemSceneService, SystemSceneServiceImpl>(Lifetime.Singleton);
+            OnlineTimeInstaller.Register(builder);
 
-            _messagePopup.Register(builder);
+            _commonPopup.Register(builder);
             LogInstaller.Register(builder, _logConfig);
-            ConfigInstaller.Register(builder, _configView);
-            DataGatewayInstaller.Register(builder);
+            ConfigInstaller.Register(builder, _configView, _view.ShowStartupFailure);
+            LocalizationInstaller.Register(builder, QuitStartup);
+            DataGatewayInstaller.Register(builder, QuitStartup);
             RestApiInstaller.Register(builder, _restApiView);
 
+            StateMachineInstaller.Register(builder);
             builder.RegisterComponent(_view);
             builder.Register<SystemSceneModel>(Lifetime.Singleton);
-            builder.RegisterEntryPoint<SystemScenePresenter>().AsSelf();
+            builder.RegisterEntryPoint<SystemScenePresenter>();
         }
 
         protected override void OnDestroy()
         {
-            _messagePopup.Dispose();
-            base.OnDestroy();
+            try
+            {
+                _view.RequestShutdown();
+            }
+            finally
+            {
+                try
+                {
+                    _commonPopup?.Dispose();
+                }
+                finally
+                {
+                    base.OnDestroy();
+                }
+            }
         }
 
         void BuildSharedScope()
@@ -62,7 +78,6 @@ namespace Scripts.Scenes.SystemScene
                 if (Container != null)
                     DisposeCore();
                 Build();
-                _presenter = Container.Resolve<SystemScenePresenter>();
             }
             catch (Exception exception)
             {
@@ -76,26 +91,22 @@ namespace Scripts.Scenes.SystemScene
                 }
 
                 Debug.LogError($"SystemScene startup failed (SharedScope): {exception}", this);
-                _view.ShowStartupFailure(SystemSceneView.StartupFailed);
+                _view.ShowStartupFailure();
             }
-        }
-
-        void RetryStartup()
-        {
-            if (_presenter == null)
-                BuildSharedScope();
-            else
-                _presenter.RetryStartup();
         }
 
         void QuitStartup()
         {
             try
             {
-                if (_presenter == null)
+                try
+                {
+                    _view.RequestShutdown();
+                }
+                finally
+                {
                     DisposeCore();
-                else
-                    _presenter.Dispose();
+                }
             }
             finally
             {

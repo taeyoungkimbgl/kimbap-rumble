@@ -1,6 +1,6 @@
 using System;
 
-namespace Scripts.Features.MessagePopup
+namespace Scripts.Features.CommonPopup
 {
     public sealed class MessagePopupContext
     {

@@ -13,7 +13,7 @@ using VContainer;
 
 namespace Scripts.Common.Log
 {
-    public class LogServiceImpl : ILogService
+    public class LogServiceImpl : ILogService, IDisposable
     {
         const string FallbackDeviceIdKey = "Common.Log.FallbackDeviceId";
         const string SchemaSql = @"
@@ -89,6 +89,7 @@ namespace Scripts.Common.Log
                         Detail = $"Session={_model.Session} Device-id={_model.DeviceId} " +
                                  $"Device={_model.DeviceName} Platform={_model.Platform} App={_model.Version}"
                     }, now);
+                    Application.logMessageReceivedThreaded += OnUnityLog;
                     _model.IsInitialized = true;
                 }
                 catch (Exception exception)
@@ -152,10 +153,31 @@ namespace Scripts.Common.Log
                 if (_model.IsClosed)
                     return;
 
-                Write(LogLevelType.INFO, "App", "LogPresenter.Dispose", "SessionEnded");
+                if (_model.IsInitialized)
+                    Application.logMessageReceivedThreaded -= OnUnityLog;
+
+                Write(LogLevelType.INFO, "App", "LogServiceImpl.Close", "SessionEnded");
                 _model.IsClosed = true;
                 CloseConnection(DateTime.Now);
             }
+        }
+
+        void IDisposable.Dispose() => Close();
+
+        void OnUnityLog(string message, string stackTrace, LogType type)
+        {
+            if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert)
+                return;
+
+            Write(new LogEntryData
+            {
+                Level = LogLevelType.ERROR,
+                Category = "Unity",
+                Source = "error",
+                Event = "Received",
+                Detail = message,
+                Exception = stackTrace
+            });
         }
 
         void SaveEntry(LogEntryData entry, DateTime now)

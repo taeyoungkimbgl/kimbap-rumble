@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Mono.Data.Sqlite;
+using seiko.framework.bases.utils;
 using UnityEngine;
 
 namespace Scripts.Features.Localization
@@ -15,8 +16,12 @@ namespace Scripts.Features.Localization
 
         Dictionary<string, string> _texts;
 
-        internal void Initialize(string streamingAssetsPath)
+        public bool IsInitialized => _texts != null;
+
+        public void Initialize(string streamingAssetsPath)
         {
+            MessageUtil.InstallMessageFile();
+
             if (PlayerPrefs.HasKey(LanguagePreferenceKey))
             {
                 var savedLanguageCode = PlayerPrefs.GetString(LanguagePreferenceKey);

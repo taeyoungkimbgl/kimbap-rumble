@@ -7,7 +7,7 @@ using Scripts.Features.DataGateway.Data;
 using Scripts.Features.PhotoComposition;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.CommonPopup;
 using UnityEngine;
 using VContainer;
 using Scripts.Scenes.GameScene.StateMachine.Service;
@@ -20,7 +20,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] IFooterService _footer;
         [Inject] IAlbumScreenService _album;
         [Inject] IPhotoCompositionService _photos;
-        [Inject] IMessagePopupService _popup;
+        [Inject] ICommonPopupService _popup;
         [Inject] IStateMachineService _navigation;
         [Inject] StateMachineModel _model;
         [Inject] ILogService _log;
@@ -119,7 +119,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
                 if (_album.PhotoCount == 0)
                     _popup.Show(new MessagePopupContext("Your album starts here!", "Rumble for your first photo.",
                         "OK", leftLabel: "Back", leftAction: GoHome));
-                else _popup.Close();
+                else _popup.CloseMessage();
             }
             _albumType = type;
         }

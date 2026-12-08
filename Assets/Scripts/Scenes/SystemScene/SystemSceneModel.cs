@@ -7,11 +7,4 @@ namespace Scripts.Scenes.SystemScene
         public string Id { get; set; }
         internal PlayerSettingsData StartupPlayerSettings { get; set; }
     }
-
-    public enum OnlineTimeStatus
-    {
-        Unconfirmed,
-        Checking,
-        Confirmed
-    }
 }

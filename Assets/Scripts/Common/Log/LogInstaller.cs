@@ -1,4 +1,5 @@
 using VContainer;
+using VContainer.Unity;
 
 namespace Scripts.Common.Log
 {
@@ -14,7 +15,7 @@ namespace Scripts.Common.Log
             builder.RegisterInstance(config);
             builder.Register<ILogService, LogServiceImpl>(Lifetime.Singleton);
             builder.Register<LogModel>(Lifetime.Singleton);
-            builder.Register<LogPresenter>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<LogPresenter>();
         }
     }
 }

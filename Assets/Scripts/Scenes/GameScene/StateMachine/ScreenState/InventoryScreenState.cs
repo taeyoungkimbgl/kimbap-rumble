@@ -3,7 +3,7 @@ using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.InventoryScreen;
 using Scripts.Features.Localization;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.CommonPopup;
 using Scripts.Scenes.GameScene.StateMachine.Service;
 using VContainer;
 
@@ -15,7 +15,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] IFooterService _footer;
         [Inject] IInventoryScreenService _inventory;
         [Inject] ILocalizationService _localization;
-        [Inject] IMessagePopupService _popup;
+        [Inject] ICommonPopupService _popup;
         [Inject] IStateMachineService _navigation;
         [Inject] StateMachineModel _model;
 

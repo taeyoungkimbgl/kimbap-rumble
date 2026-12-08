@@ -7,10 +7,10 @@ using Scripts.Features.Dev;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.HomeScreen;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.CommonPopup;
 using Scripts.Features.ResultScreen;
 using Scripts.Features.Rumble;
-using Scripts.Scenes.SystemScene;
+using Scripts.Features.OnlineTime;
 using UnityEngine;
 using VContainer;
 using Scripts.Scenes.GameScene.StateMachine.Service;
@@ -22,11 +22,11 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IHomeScreenService _home;
-        [Inject] IMessagePopupService _popup;
+        [Inject] ICommonPopupService _popup;
         [Inject] IStateMachineService _navigation;
         [Inject] StateMachineModel _model;
         [Inject] ILogService _log;
-        [Inject] ISystemSceneService _time;
+        [Inject] IOnlineTimeService _time;
         [Inject] IRumbleService _rumble;
         [Inject] IResultScreenService _result;
         [Inject] IDevService _dev;
@@ -148,7 +148,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _footer.Apply(new FooterContext(FooterType.Home, "ALBUM", available, OpenAlbum, "SETTINGS", false));
             _header.SetInputEnabled(_home.InputEnabled);
             if (type == HomeScreenType.Loading || type == HomeScreenType.Starting
-                || type == HomeScreenType.Connecting) _popup.Close();
+                || type == HomeScreenType.Connecting) _popup.CloseMessage();
             else if (type != _homeType && type == HomeScreenType.LoadFailed)
                 _popup.Show(new MessagePopupContext("Couldn't load your Rumble", "Please try again.", "Retry", RetryHome, leftLabel: "Close"));
             else if (type != _homeType && type == HomeScreenType.StartFailed)
@@ -234,6 +234,10 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
                 _home.SetState(request, HomeScreenType.Starting, false, false, _rumbleStatus);
                 var start = _rumble.StartRumble(utc);
                 PresentStatus(start.Status, start.SaveFailed);
+            }
+            catch (OperationCanceledException)
+            {
+                // Scope shutdown cancelled the refresh.
             }
             catch (Exception exception)
             {

@@ -3,7 +3,7 @@ using Scripts.Common.Log;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.ResultScreen;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.CommonPopup;
 using VContainer;
 using Scripts.Scenes.GameScene.StateMachine.Service;
 
@@ -14,7 +14,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IResultScreenService _result;
-        [Inject] IMessagePopupService _popup;
+        [Inject] ICommonPopupService _popup;
         [Inject] IStateMachineService _navigation;
         [Inject] StateMachineModel _model;
         [Inject] ILogService _log;
@@ -58,7 +58,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _footer.Apply(new FooterContext(FooterType.Result, "VIEW PHOTO", ready, OnResultPhotoRequested,
                 "CONTINUE", ready, OnContinue));
             _header.SetInputEnabled(false);
-            if (_result.Type == ResultScreenType.Loading) _popup.Close();
+            if (_result.Type == ResultScreenType.Loading) _popup.CloseMessage();
             else if (_result.Type == ResultScreenType.SaveFailed || _result.Type == ResultScreenType.PreparationFailed)
                 _popup.Show(new MessagePopupContext(_result.Type == ResultScreenType.SaveFailed
                     ? "Couldn't save your rewards" : "Couldn't load your result", "Please try again.",

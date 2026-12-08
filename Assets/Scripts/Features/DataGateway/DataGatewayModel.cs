@@ -19,11 +19,15 @@ namespace Scripts.Features.DataGateway
         public SqliteConnection SaveConnection { get; private set; }
         public bool IsInitialized { get; private set; }
 
-        public void SetPaths(string streamingAssetsPath, string persistentDataPath)
+        internal void SetMasterPaths(string streamingAssetsPath)
         {
             BaseContentPath = Path.Combine(streamingAssetsPath, "Base");
             MasterDatabasePath = Path.Combine(streamingAssetsPath, "database", "master.db");
             SqlCatalogPath = Path.Combine(streamingAssetsPath, "database", "sql");
+        }
+
+        internal void SetSavePath(string persistentDataPath)
+        {
             SaveDatabasePath = Path.Combine(persistentDataPath, "database", "save.db");
         }
 

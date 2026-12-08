@@ -9,6 +9,7 @@ namespace Scripts.Features.DataGateway
         event Action EquippedItemsChanged;
         event Action RumbleChanged;
 
+        bool IsInitialized { get; }
         void Initialize(string streamingAssetsPath, string persistentDataPath);
 
         MasterMetadataData ReadMasterMetadata();

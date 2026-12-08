@@ -1,4 +1,6 @@
+using System;
 using VContainer;
+using VContainer.Unity;
 using Scripts.Features.DataGateway.Modules.Reader;
 using Scripts.Features.DataGateway.Modules.Writer;
 
@@ -6,12 +8,13 @@ namespace Scripts.Features.DataGateway
 {
     public static class DataGatewayInstaller
     {
-        public static void Register(IContainerBuilder builder)
+        public static void Register(IContainerBuilder builder, Action quitStartup)
         {
             builder.Register<IDataGatewayService, DataGatewayServiceImpl>(Lifetime.Singleton);
             builder.Register<DataGatewayModel>(Lifetime.Singleton);
             builder.Register<DataGatewayView>(Lifetime.Singleton);
-            builder.Register<DataGatewayPresenter>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<DataGatewayPresenter>()
+                .WithParameter(nameof(quitStartup), quitStartup);
             builder.Register<DataGatewaySqlReader>(Lifetime.Singleton);
             builder.Register<DataGatewayReader>(Lifetime.Singleton);
             builder.Register<DataGatewayWriter>(Lifetime.Singleton);

@@ -6,7 +6,8 @@ using Scripts.Scenes.GameScene.StateMachine;
 using Scripts.Scenes.SystemScene;
 using Scripts.Features.Dev;
 using Scripts.Features.Footer;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.OnlineTime;
+using Scripts.Features.CommonPopup;
 using Scripts.Features.PhotoComposition;
 using Scripts.Features.ResultScreen;
 using Scripts.Features.RewardReceipt;
@@ -22,9 +23,10 @@ namespace Scripts.Scenes.GameScene
         [Inject] IConfigService _configService;
         [Inject] GameSceneModel _model;
         [Inject] ISystemSceneService _systemSceneService;
+        [Inject] IOnlineTimeService _onlineTime;
         [Inject] IGameSceneService _service;
         [Inject] IStateMachineService _stateMachineService;
-        [Inject] IMessagePopupService _messagePopupService;
+        [Inject] ICommonPopupService _commonPopupService;
         [Inject] IFooterService _footer;
         [Inject] IDevService _devService;
         [Inject] GameSceneView _view;
@@ -38,12 +40,12 @@ namespace Scripts.Scenes.GameScene
             _model.StartupPlayerSettings = settings;
             _service.SetMute(settings.Mute);
             _result.PreparationRequested += OnResultPreparationRequested;
-            _systemSceneService.OnlineTimeStatusChanged += OnOnlineTimeStatusChanged;
+            _onlineTime.OnlineTimeStatusChanged += OnOnlineTimeStatusChanged;
             _stateMachineService.ScreenChanging += OnScreenChanging;
             _stateMachineService.ScreenChanged += OnScreenChanged;
             _stateMachineService.ScreenChangeFailed += OnScreenChangeFailed;
-            _messagePopupService.VisibilityChanged += SetModalBlocked;
-            SetModalBlocked(_messagePopupService.IsVisible);
+            _commonPopupService.VisibilityChanged += SetModalBlocked;
+            SetModalBlocked(_commonPopupService.IsVisible);
         }
 
         public void Start()
@@ -71,20 +73,20 @@ namespace Scripts.Scenes.GameScene
         public void Dispose()
         {
             _result.PreparationRequested -= OnResultPreparationRequested;
-            _systemSceneService.OnlineTimeStatusChanged -= OnOnlineTimeStatusChanged;
+            _onlineTime.OnlineTimeStatusChanged -= OnOnlineTimeStatusChanged;
             _stateMachineService.ScreenChanging -= OnScreenChanging;
             _stateMachineService.ScreenChanged -= OnScreenChanged;
             _stateMachineService.ScreenChangeFailed -= OnScreenChangeFailed;
-            _messagePopupService.VisibilityChanged -= SetModalBlocked;
+            _commonPopupService.VisibilityChanged -= SetModalBlocked;
             _footer.DiscardScreen();
-            _messagePopupService.Close();
+            _commonPopupService.Close();
         }
 
         private void OnScreenChanging()
         {
             _devService.SetScreenChanging(true);
             _footer.BeginScreenChange();
-            _messagePopupService.Close();
+            _commonPopupService.Close();
         }
 
         private void OnScreenChanged(ScreenStateType _)
@@ -103,7 +105,7 @@ namespace Scripts.Scenes.GameScene
             }
 
             _footer.DiscardScreen();
-            _messagePopupService.Close();
+            _commonPopupService.Close();
         }
 
         private void SetModalBlocked(bool blocked)

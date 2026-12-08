@@ -1,12 +1,12 @@
 using System;
 
-namespace Scripts.Features.MessagePopup
+namespace Scripts.Features.CommonPopup
 {
-    public sealed class MessagePopupServiceImpl : IMessagePopupService
+    public sealed class CommonPopupServiceImpl : ICommonPopupService
     {
-        private readonly MessagePopupModel _model;
+        private readonly CommonPopupModel _model;
 
-        public MessagePopupServiceImpl(MessagePopupModel model) => _model = model;
+        public CommonPopupServiceImpl(CommonPopupModel model) => _model = model;
         public bool IsVisible => _model.IsVisible;
         public event Action<bool> VisibilityChanged
         {
@@ -15,6 +15,8 @@ namespace Scripts.Features.MessagePopup
         }
 
         public void Show(MessagePopupContext context) => _model.Show(context);
+        public void Show(CommonPopupContext context) => _model.Show(context);
+        public void CloseMessage() => _model.CloseMessage();
         public void SetButtonsEnabled(bool leftEnabled, bool rightEnabled) => _model.SetButtonsEnabled(leftEnabled, rightEnabled);
         public void Close() => _model.Close();
     }

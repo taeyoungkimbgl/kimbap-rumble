@@ -1,57 +1,38 @@
 using System;
-using Scripts.Features.MessagePopup;
+using Scripts.Features.CommonPopup;
 using UnityEngine;
 
 namespace Scripts.Scenes.SystemScene
 {
     public class SystemSceneView : MonoBehaviour
     {
-        internal static readonly (string Title, string Message) TextLoadFailed =
-            ("We couldn’t load the game’s text.", "Please try again.");
-        internal static readonly (string Title, string Message) ContentLoadFailed =
-            ("We couldn't load the game's content.", "Please try again.");
-        internal static readonly (string Title, string Message) SaveLoadFailed =
-            ("We couldn't read your save.", "Your data hasn't been changed.");
-        internal static readonly (string Title, string Message) StartupFailed =
-            ("We couldn't open the game.", "Please try again.");
-
-        public event Action ApplicationPaused;
-        public event Action ApplicationResumed;
-        public event Action ApplicationQuitting;
-
-        IMessagePopupService _messagePopup;
-        Action _retryStartup;
+        ICommonPopupService _commonPopup;
         Action _quitStartup;
-        bool _applicationPaused;
 
-        internal void InitializeStartupFailure(IMessagePopupService messagePopup, Action retry, Action quit)
+        internal event Action<bool> ApplicationPauseChanged;
+        internal event Action ShutdownRequested;
+
+        void OnApplicationPause(bool paused) => ApplicationPauseChanged?.Invoke(paused);
+
+        void OnApplicationQuit() => RequestShutdown();
+
+        internal void RequestShutdown() => ShutdownRequested?.Invoke();
+
+        internal void InitializeStartupFailure(ICommonPopupService commonPopup, Action quit)
         {
-            _messagePopup = messagePopup;
-            _retryStartup = retry;
+            _commonPopup = commonPopup;
             _quitStartup = quit;
         }
 
-        internal void ShowStartupFailure((string Title, string Message) message)
+        internal void ShowStartupFailure()
         {
-            _messagePopup.Show(new MessagePopupContext(message.Title, message.Message,
-                "Retry", _retryStartup, leftLabel: "Quit", leftAction: _quitStartup));
+            ShowStartupFailure("We couldn't open the game.", "Please close the game and try again.");
         }
 
-        void OnApplicationPause(bool pauseStatus)
+        internal void ShowStartupFailure(string title, string message)
         {
-            if (_applicationPaused == pauseStatus)
-                return;
-
-            _applicationPaused = pauseStatus;
-            if (pauseStatus)
-                ApplicationPaused?.Invoke();
-            else
-                ApplicationResumed?.Invoke();
-        }
-
-        void OnApplicationQuit()
-        {
-            ApplicationQuitting?.Invoke();
+            if (!_commonPopup.IsVisible)
+                _commonPopup.Show(new MessagePopupContext(title, message, "Quit", _quitStartup));
         }
     }
 }

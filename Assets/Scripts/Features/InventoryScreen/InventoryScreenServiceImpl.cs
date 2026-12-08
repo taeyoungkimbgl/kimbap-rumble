@@ -7,7 +7,7 @@ using Scripts.Constants;
 using Scripts.Features.DataGateway;
 using Scripts.Features.DataGateway.Data;
 using Scripts.Features.Localization;
-using Scripts.Scenes.SystemScene;
+using Scripts.Features.OnlineTime;
 using UnityEngine;
 using VContainer;
 using Object = UnityEngine.Object;
@@ -18,7 +18,7 @@ namespace Scripts.Features.InventoryScreen
     {
         [Inject] InventoryScreenModel _model;
         [Inject] IDataGatewayService _data;
-        [Inject] ISystemSceneService _time;
+        [Inject] IOnlineTimeService _time;
         [Inject] ILocalizationService _localization;
         [Inject] ILogService _log;
 

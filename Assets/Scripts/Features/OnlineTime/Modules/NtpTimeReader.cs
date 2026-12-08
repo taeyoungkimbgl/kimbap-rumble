@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Scripts.Scenes.SystemScene.Modules
+namespace Scripts.Features.OnlineTime.Modules
 {
     public class NtpTimeReader
     {
