@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Scripts.Features.GameAudio;
 using Scripts.Features.DataGateway;
 using Scripts.Common.Log;
 using VContainer;
@@ -12,6 +13,7 @@ namespace Scripts.Features.AlbumScreen
     public sealed class AlbumScreenServiceImpl : IAlbumScreenService
     {
         [Inject] ILogService _log;
+        [Inject] IGameAudioService _audio;
         [Inject] AlbumScreenModel _model;
         [Inject] IDataGatewayService _data;
         public event Action Changed { add => _model.Changed += value; remove => _model.Changed -= value; }
@@ -41,8 +43,16 @@ namespace Scripts.Features.AlbumScreen
             operation.Complete(attributes: new Dictionary<string, object> { ["PhotoCount"] = photos.Count });
         }
         public void Close() => _model.Close();
-        public void Previous() => _model.MovePage(-1);
-        public void Next() => _model.MovePage(1);
+        public void Previous() => MovePage(-1);
+        public void Next() => MovePage(1);
+
+        private void MovePage(int offset)
+        {
+            var page = Page;
+            _model.MovePage(offset);
+            if (Page != page)
+                _audio.PlayUiClick();
+        }
         public void SelectPhoto(long photoId)
         {
             if (_model.IsOpen && Type == AlbumScreenType.Ready

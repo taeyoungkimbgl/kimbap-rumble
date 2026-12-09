@@ -424,86 +424,6 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.r
-      value: 0.70980392
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.g
-      value: 0.77254902
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.b
-      value: 0.65098039
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.r
-      value: 0.73882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.g
-      value: 0.79529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.b
-      value: 0.68588235
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.r
-      value: 0.63882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.g
-      value: 0.69529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.b
-      value: 0.58588235
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.r
-      value: 0.73882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.g
-      value: 0.79529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.b
-      value: 0.68588235
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.r
-      value: 0.87058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.g
-      value: 0.87058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.b
-      value: 0.85882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
     - target: {fileID: 100009, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
       propertyPath: m_text
       value: Cancel
@@ -540,13 +460,14 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1.00000000
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 100001, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 100231}
+      addedObject: {fileID: 100016}
   m_SourcePrefab: {fileID: 100100000, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
 --- !u!224 &100014 stripped
 RectTransform:
@@ -558,17 +479,50 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 100001, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
   m_PrefabInstance: {fileID: 100013}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &100016 stripped
+--- !u!114 &100016
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-  m_PrefabInstance: {fileID: 100013}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 100015}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: b9139b36e8714b23814f427ba364bea5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupButton
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.70980392, g: 0.77254902, b: 0.65098039, a: 1.00000000}
+    m_HighlightedColor: {r: 0.73882353, g: 0.79529412, b: 0.68588235, a: 1.00000000}
+    m_PressedColor: {r: 0.63882353, g: 0.69529412, b: 0.58588235, a: 1.00000000}
+    m_SelectedColor: {r: 0.73882353, g: 0.79529412, b: 0.68588235, a: 1.00000000}
+    m_DisabledColor: {r: 0.87058824, g: 0.87058824, b: 0.85882353, a: 1.00000000}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 761920001}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &100017 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100009, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
@@ -656,86 +610,6 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.r
-      value: 0.70980392
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.g
-      value: 0.77254902
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.b
-      value: 0.65098039
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_NormalColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.r
-      value: 0.73882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.g
-      value: 0.79529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.b
-      value: 0.68588235
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_HighlightedColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.r
-      value: 0.63882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.g
-      value: 0.69529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.b
-      value: 0.58588235
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_PressedColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.r
-      value: 0.73882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.g
-      value: 0.79529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.b
-      value: 0.68588235
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_SelectedColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.r
-      value: 0.87058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.g
-      value: 0.87058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.b
-      value: 0.85882353
-      objectReference: {fileID: 0}
-    - target: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-      propertyPath: m_Colors.m_DisabledColor.a
-      value: 1.00000000
-      objectReference: {fileID: 0}
     - target: {fileID: 100009, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
       propertyPath: m_text
       value: OK
@@ -772,13 +646,14 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1.00000000
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 100001, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 100232}
+      addedObject: {fileID: 100021}
   m_SourcePrefab: {fileID: 100100000, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
 --- !u!224 &100019 stripped
 RectTransform:
@@ -790,17 +665,50 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 100001, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
   m_PrefabInstance: {fileID: 100018}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &100021 stripped
+--- !u!114 &100021
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100005, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
-  m_PrefabInstance: {fileID: 100018}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 100020}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: b9139b36e8714b23814f427ba364bea5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupButton
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.70980392, g: 0.77254902, b: 0.65098039, a: 1.00000000}
+    m_HighlightedColor: {r: 0.73882353, g: 0.79529412, b: 0.68588235, a: 1.00000000}
+    m_PressedColor: {r: 0.63882353, g: 0.69529412, b: 0.58588235, a: 1.00000000}
+    m_SelectedColor: {r: 0.73882353, g: 0.79529412, b: 0.68588235, a: 1.00000000}
+    m_DisabledColor: {r: 0.87058824, g: 0.87058824, b: 0.85882353, a: 1.00000000}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 761920002}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &100022 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100009, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
@@ -1216,7 +1124,6 @@ GameObject:
   - component: {fileID: 100183}
   - component: {fileID: 100184}
   - component: {fileID: 100185}
-  - component: {fileID: 100233}
   m_Layer: 5
   m_Name: MuteButton
   m_TagString: Untagged
@@ -1291,9 +1198,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 100181}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: b9139b36e8714b23814f427ba364bea5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupButton
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -1611,42 +1518,25 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &100231
+--- !u!114 &761920001 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 100004, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
+  m_PrefabInstance: {fileID: 100013}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100015}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
-  m_Delegates: []
---- !u!114 &100232
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &761920002 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 100004, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
+  m_PrefabInstance: {fileID: 100018}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100020}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
-  m_Delegates: []
---- !u!114 &100233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100181}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
-  m_Delegates: []
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image

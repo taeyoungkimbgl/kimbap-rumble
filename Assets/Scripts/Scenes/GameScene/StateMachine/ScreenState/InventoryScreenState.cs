@@ -1,4 +1,5 @@
 using Scripts.Common.Core.StateMachine;
+using Scripts.Features.GameAudio;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.InventoryScreen;
@@ -11,6 +12,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
 {
     public class InventoryScreenState : IState<ScreenStateType>
     {
+        [Inject] IGameAudioService _audio;
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IInventoryScreenService _inventory;
@@ -65,9 +67,14 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _popup.Show(new MessagePopupContext(
                 _localization.GetText("ui.popup.equip_title"),
                 _localization.GetText("ui.popup.retry_message"),
-                _localization.GetText("ui.button.ok")));
+                _localization.GetText("ui.button.ok"),
+                rightAction: _audio.PlayUiClick));
         }
 
-        private void OnBackRequested() => _navigation.ChangeScreenState(ScreenStateType.Home);
+        private void OnBackRequested()
+        {
+            _navigation.ChangeScreenState(ScreenStateType.Home);
+            _audio.PlayUiClick();
+        }
     }
 }

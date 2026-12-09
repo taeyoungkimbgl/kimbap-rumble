@@ -3,6 +3,7 @@ using System.Threading;
 using Scripts.Common.Core.StateMachine;
 using Scripts.Common.Log;
 using Scripts.Constants;
+using Scripts.Features.GameAudio;
 using Scripts.Features.Dev;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
@@ -19,6 +20,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
 {
     public class HomeScreenState : IState<ScreenStateType>
     {
+        [Inject] IGameAudioService _audio;
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IHomeScreenService _home;
@@ -150,9 +152,9 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             if (type == HomeScreenType.Loading || type == HomeScreenType.Starting
                 || type == HomeScreenType.Connecting) _popup.CloseMessage();
             else if (type != _homeType && type == HomeScreenType.LoadFailed)
-                _popup.Show(new MessagePopupContext("Couldn't load your Rumble", "Please try again.", "Retry", RetryHome, leftLabel: "Close"));
+                _popup.Show(new MessagePopupContext("Couldn't load your Rumble", "Please try again.", "Retry", RetryHome, leftLabel: "Close", leftAction: _audio.PlayUiClick));
             else if (type != _homeType && type == HomeScreenType.StartFailed)
-                _popup.Show(new MessagePopupContext("Couldn't start your Rumble", "Please try again.", "OK"));
+                _popup.Show(new MessagePopupContext("Couldn't start your Rumble", "Please try again.", "OK", rightAction: _audio.PlayUiClick));
             _homeType = type;
         }
 
@@ -160,6 +162,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         {
             _model.InventoryCategory = category;
             _navigation.ChangeScreenState(ScreenStateType.Inventory);
+            _audio.PlayUiClick();
             RecordAction("OpenInventory", $"Category={category} Destination=Inventory");
         }
 
@@ -168,6 +171,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             if (_home.Type != HomeScreenType.Running || !_home.InputEnabled)
                 return;
 
+            _audio.PlayUiClick();
             var pressedAt = Time.unscaledTimeAsDouble;
             if (!_time.IsLogicalUtcAvailable)
             {
@@ -199,6 +203,8 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             var type = _home.Type;
             var request = _request;
             var reconnect = type == HomeScreenType.ReconnectRequired;
+            if (type != HomeScreenType.ResultReady)
+                _audio.PlayUiClick();
             _actionPending = true;
             _home.SetState(request, HomeScreenType.Connecting, false, reconnect, _rumbleStatus);
 
@@ -222,6 +228,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
                     {
                         _model.VerifiedRumble = verified.Value;
                         _navigation.ChangeScreenState(ScreenStateType.Result);
+                        _audio.PlayUiClick();
                         RecordAction("ViewResult", "Result=Requested Destination=Result");
                     }
                     else
@@ -255,12 +262,14 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         {
             _model.AlbumPage = 1;
             _navigation.ChangeScreenState(ScreenStateType.Album);
+            _audio.PlayUiClick();
             RecordAction("OpenAlbum", "Destination=Album");
         }
 
         private void RetryHome()
         {
             _home.Open();
+            _audio.PlayUiClick();
             RecordAction("RetryHome", "Result=Requested");
         }
 

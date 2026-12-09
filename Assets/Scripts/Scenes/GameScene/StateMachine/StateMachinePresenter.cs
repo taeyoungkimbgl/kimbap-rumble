@@ -7,12 +7,12 @@ using Scripts.Scenes.GameScene.StateMachine.Service;
 
 namespace Scripts.Scenes.GameScene.StateMachine
 {
-    public class StateMachinePresenter : IStartable, IDisposable
+    public class StateMachinePresenter : IInitializable, IDisposable
     {
         [Inject] IStateMachineService _service;
         [Inject] StateMachineModel _model;
 
-        [Inject] RunInitialize _runInitialize;
+        [Inject] PrepareSystem _prepareSystem;
         [Inject] Idle _idle;
         [Inject] ScreenOpen _screenOpen;
         [Inject] Result _result;
@@ -23,11 +23,6 @@ namespace Scripts.Scenes.GameScene.StateMachine
         [Inject] PhotoDetailScreenState _photoDetailScreenState;
         [Inject] ResultScreenState _resultScreenState;
 
-        public void Start()
-        {
-            Initialize();
-        }
-
         public void Dispose()
         {
             _model.CurrentScreenState?.Exit();
@@ -36,7 +31,7 @@ namespace Scripts.Scenes.GameScene.StateMachine
 
         public void Initialize()
         {
-            _service.RegisterGameState(_runInitialize);
+            _service.RegisterGameState(_prepareSystem);
             _service.RegisterGameState(_idle);
             _service.RegisterGameState(_screenOpen);
             _service.RegisterGameState(_result);

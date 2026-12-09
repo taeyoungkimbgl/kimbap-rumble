@@ -3,14 +3,14 @@ using Assets.Scripts.Common.UI.Base;
 using Scripts.Constants;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Scripts.Features.CommonUI.EquipmentUI
 {
-    public class BaseEquipmentUI<T> : BaseUI<T>, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, IPointerClickHandler where T : Enum
+    public class BaseEquipmentUI<T> : BaseUI<T> where T : Enum
     {
+        [SerializeField] BaseButton _button;
         [SerializeField] TextMeshProUGUI _textMesh;
         [SerializeField] Image _image;
         [FormerlySerializedAs("_equipementId")]
@@ -22,92 +22,33 @@ namespace Scripts.Features.CommonUI.EquipmentUI
         public string EquipmentId => _equipmentId;
         public EquipmentType EquipmentType => _equipmentType;
 
-        public bool EnableHighlight = true;
-        public virtual bool IsSetBtnKey => true;
-
-        Image _buttonImage;
-        Color _originalColor;
-
-        bool isPressed;
-
         protected virtual void Awake()
         {
-            IsEnabled = true;
-
-            if (IsSetBtnKey)
-            {
-                gameObject.name = Key.ToString();
-            }
-            _buttonImage = GetComponent<Image>();
-            if (_buttonImage != null)
-            {
-                _originalColor = _buttonImage.color;
-            }
+            gameObject.name = Key.ToString();
+            _button.onClick.AddListener(NotifyClick);
         }
 
-        public void SetActive(bool value)
+        protected virtual void OnDestroy()
         {
-            gameObject.SetActive(value);
+            if (_button)
+                _button.onClick.RemoveListener(NotifyClick);
         }
+
+        public void SetActive(bool value) => gameObject.SetActive(value);
 
         public bool IsEnabled
         {
-            get { return enabled; }
+            get => _button.interactable;
             set
             {
-                enabled = value;
-                SetActiveView(enabled);
+                _button.interactable = value;
+                SetActiveView(value);
             }
         }
 
-        public void SetListener(Action<string, EquipmentType> action)
-        {
-            _onClick = action;
-        }
+        public void SetListener(Action<string, EquipmentType> action) => _onClick = action;
 
-        public void RemoveAllListeners()
-        {
-            _onClick = null;
-        }
-
-        public void OnClick()
-        {
-            NotifyClick();
-        }
-
-        public void OnPointerDown(PointerEventData eventData)
-        {
-            isPressed = true;
-            if (EnableHighlight && _buttonImage != null)
-            {
-                _buttonImage.color = _originalColor * 0.9f;
-            }
-        }
-
-        public void OnPointerUp(PointerEventData eventData)
-        {
-            if (EnableHighlight && _buttonImage != null)
-            {
-                _buttonImage.color = _originalColor;
-            }
-
-            isPressed = false;
-        }
-
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            OnClick();
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            if (!isPressed) return;
-            isPressed = false;
-            if (EnableHighlight && _buttonImage != null)
-            {
-                _buttonImage.color = _originalColor;
-            }
-        }
+        public void RemoveAllListeners() => _onClick = null;
 
         void SetActiveView(bool isActive)
         {
@@ -128,13 +69,6 @@ namespace Scripts.Features.CommonUI.EquipmentUI
                 canvasGroup.interactable = isActive;
                 canvasGroup.blocksRaycasts = isActive;
             }
-        }
-
-        public void SetColor(Color color)
-        {
-            color.a = _originalColor.a;
-            _originalColor = color;
-            _buttonImage.color = color;
         }
 
         public string GetText() => _textMesh.text;

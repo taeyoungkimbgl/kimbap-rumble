@@ -78,14 +78,15 @@ namespace Scripts.Features.InventoryScreen
             ShowCategory(null);
         }
 
-        internal void SelectEquipment(string equipmentId)
+        internal bool SelectEquipment(string equipmentId)
         {
             var selected = Cards.FirstOrDefault(card => card.Data.EquipmentId == equipmentId);
             if (selected == null)
-                return;
+                return false;
 
             Selected = selected;
             SetType(InventoryScreenType.Ready);
+            return true;
         }
 
         internal void FailLoad() => SetType(InventoryScreenType.LoadFailed);

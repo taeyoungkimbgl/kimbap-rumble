@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Scripts.Common.Core.StateMachine;
 using Scripts.Common.Log;
+using Scripts.Features.GameAudio;
 using Scripts.Features.AlbumScreen;
 using Scripts.Features.DataGateway.Data;
 using Scripts.Features.PhotoComposition;
@@ -16,6 +17,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
 {
     public class AlbumScreenState : IState<ScreenStateType>
     {
+        [Inject] IGameAudioService _audio;
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IAlbumScreenService _album;
@@ -93,6 +95,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         private void GoHome()
         {
             _navigation.ChangeScreenState(ScreenStateType.Home);
+            _audio.PlayUiClick();
             RecordAction("GoHome", "Destination=Home");
         }
 
@@ -118,7 +121,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             {
                 if (_album.PhotoCount == 0)
                     _popup.Show(new MessagePopupContext("Your album starts here!", "Rumble for your first photo.",
-                        "OK", leftLabel: "Back", leftAction: GoHome));
+                        "OK", rightAction: _audio.PlayUiClick, leftLabel: "Back", leftAction: GoHome));
                 else _popup.CloseMessage();
             }
             _albumType = type;
@@ -130,11 +133,13 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _model.PhotoDetailId = photoId;
             _model.PhotoDetailReturnScreen = ScreenStateType.Album;
             _navigation.ChangeScreenState(ScreenStateType.PhotoDetail);
+            _audio.PlayUiClick();
             RecordAction("ViewAlbumPhoto", $"PhotoId={photoId} Destination=PhotoDetail");
         }
 
         private void RetryAlbum()
         {
+            _audio.PlayUiClick();
             _album.Open(_model.AlbumPage);
             RecordAction("RetryAlbum", $"Result=Requested Page={_model.AlbumPage}");
         }

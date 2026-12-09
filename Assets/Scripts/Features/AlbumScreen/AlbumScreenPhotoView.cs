@@ -1,4 +1,5 @@
 using System;
+using Scripts.Features.AlbumScreen.Components;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,7 +8,7 @@ namespace Scripts.Features.AlbumScreen
 {
     public sealed class AlbumScreenPhotoView : MonoBehaviour
     {
-        [SerializeField] private Button _button;
+        [SerializeField] private AlbumScreenButton _button;
         [SerializeField] private RawImage _image;
         [SerializeField] private TextMeshProUGUI _status;
         private long _photoId;

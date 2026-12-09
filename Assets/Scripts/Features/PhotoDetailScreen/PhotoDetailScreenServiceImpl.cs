@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Scripts.Features.GameAudio;
 using Scripts.Features.DataGateway;
 using Scripts.Common.Log;
 using VContainer;
@@ -11,6 +12,7 @@ namespace Scripts.Features.PhotoDetailScreen
 {
     public sealed class PhotoDetailScreenServiceImpl : IPhotoDetailScreenService
     {
+        [Inject] IGameAudioService _audio;
         [Inject] ILogService _log;
         [Inject] PhotoDetailScreenModel _model;
         [Inject] IDataGatewayService _data;
@@ -36,6 +38,7 @@ namespace Scripts.Features.PhotoDetailScreen
         public void Retry()
         {
             if (!_model.IsOpen || Type != PhotoDetailScreenType.ReadFailed) return;
+            _audio.PlayUiClick();
             _log.Write(LogLevelType.INFO, "UI", "PhotoDetailScreenServiceImpl.Retry",
                 "Requested", "PhotoId=" + PhotoId);
             var refreshList = PhotoNumber == 0;
@@ -77,6 +80,7 @@ namespace Scripts.Features.PhotoDetailScreen
         private void MovePhoto(int offset, string action)
         {
             if (!_model.MovePhoto(offset)) return;
+            _audio.PlayUiClick();
             _log.Write(LogLevelType.INFO, "UI", nameof(PhotoDetailScreenServiceImpl) + "." + action,
                 "Requested", $"PhotoId={PhotoId} PhotoNumber={PhotoNumber}");
             ImageRequested?.Invoke(_model.ImageRequest, _model.CurrentPhoto);

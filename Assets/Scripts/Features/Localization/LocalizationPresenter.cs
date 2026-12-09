@@ -7,7 +7,7 @@ using VContainer.Unity;
 
 namespace Scripts.Features.Localization
 {
-    internal sealed class LocalizationPresenter : IStartable
+    internal sealed class LocalizationPresenter : IInitializable
     {
         [Inject] ILocalizationService _localization;
         [Inject] ICommonPopupService _popup;
@@ -20,7 +20,7 @@ namespace Scripts.Features.Localization
             _quitStartup = quitStartup;
         }
 
-        void IStartable.Start()
+        void IInitializable.Initialize()
         {
             try
             {
@@ -28,7 +28,7 @@ namespace Scripts.Features.Localization
             }
             catch (Exception exception)
             {
-                _log.Write(LogLevelType.ERROR, "Localization", "LocalizationPresenter.Start",
+                _log.Write(LogLevelType.ERROR, "Localization", "LocalizationPresenter.Initialize",
                     "InitializationFailed", exception: exception);
                 if (!_popup.IsVisible)
                 {

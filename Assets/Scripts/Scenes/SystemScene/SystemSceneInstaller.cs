@@ -43,7 +43,7 @@ namespace Scripts.Scenes.SystemScene
             LogInstaller.Register(builder, _logConfig);
             ConfigInstaller.Register(builder, _configView, _view.ShowStartupFailure);
             LocalizationInstaller.Register(builder, QuitStartup);
-            DataGatewayInstaller.Register(builder, QuitStartup);
+            DataGatewayInstaller.Register(builder);
             RestApiInstaller.Register(builder, _restApiView);
 
             StateMachineInstaller.Register(builder);

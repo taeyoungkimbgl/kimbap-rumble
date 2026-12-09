@@ -1,13 +1,13 @@
 using System;
+using Scripts.Features.CommonUI.Components;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Scripts.Features.CommonUI
 {
     public class CommonTabView : MonoBehaviour
     {
-        [SerializeField] private Button _button;
+        [SerializeField] private CommonUIButton _button;
         [SerializeField] private TextMeshProUGUI _label;
         [SerializeField] private GameObject _selectionOutline;
 

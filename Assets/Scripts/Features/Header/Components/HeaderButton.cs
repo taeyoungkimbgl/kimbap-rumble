@@ -1,10 +1,10 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using Assets.Scripts.Common.UI.Base;
 
-namespace Scripts.Features.Header
+namespace Scripts.Features.Header.Components
 {
-    public sealed class HeaderBackButton : Button
+    public sealed class HeaderButton : BaseButton
     {
         private static readonly Color32 EnabledLabelColor = new(73, 55, 45, 255);
         private static readonly Color32 DisabledLabelColor = new(117, 107, 97, 255);

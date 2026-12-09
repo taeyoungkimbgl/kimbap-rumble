@@ -11,7 +11,7 @@ namespace Scripts.Scenes.SystemScene.StateMachine
 
     public enum SystemStateType
     {
-        PrepareGame,
+        PrepareSystem,
         LoadGameScene,
         Running,
         StartupFailed

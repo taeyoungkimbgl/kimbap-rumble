@@ -17,7 +17,7 @@ namespace Scripts.Features.InventoryScreen
         [SerializeField] private GameObject _cardsRoot;
         [SerializeField] private TextMeshProUGUI _description;
         [SerializeField] private TextMeshProUGUI _listStatus;
-        [SerializeField] private Button _retryButton;
+        [SerializeField] private InventoryScreenButton _retryButton;
         [SerializeField] private TextMeshProUGUI _retryLabel;
         [SerializeField] private Image _previewImage;
         [SerializeField] private TextMeshProUGUI _previewName;
@@ -34,7 +34,7 @@ namespace Scripts.Features.InventoryScreen
             for (var i = 0; i < _tabs.Length; i++)
             {
                 var category = (EquipmentType)i;
-                _tabs[i].SetListener(() => CategoryRequested?.Invoke(category));
+                _tabs[i].onClick.AddListener(() => CategoryRequested?.Invoke(category));
             }
             foreach (var card in _cards)
                 card.SetListener(OnCardClicked);
@@ -121,7 +121,7 @@ namespace Scripts.Features.InventoryScreen
         private void OnDestroy()
         {
             foreach (var tab in _tabs)
-                if (tab != null) tab.RemoveAllListeners();
+                if (tab != null) tab.onClick.RemoveAllListeners();
             foreach (var card in _cards)
                 if (card != null) card.RemoveAllListeners();
             if (_retryButton != null) _retryButton.onClick.RemoveListener(OnRetryClicked);

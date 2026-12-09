@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Scripts.Constants;
+using Scripts.Features.GameAudio;
 using Scripts.Features.DataGateway;
 using Scripts.Features.Localization;
 using Scripts.Features.Rumble;
@@ -15,6 +16,7 @@ namespace Scripts.Features.HomeScreen
     {
         private const string BodyImagePath = "Images/Characters/kimbap_default_front.png";
 
+        [Inject] IGameAudioService _audio;
         [Inject] HomeScreenModel _model;
         [Inject] IDataGatewayService _data;
         [Inject] ILocalizationService _localization;
@@ -49,7 +51,10 @@ namespace Scripts.Features.HomeScreen
                 return;
 
             if (Type == HomeScreenType.LoadFailed)
+            {
+                _audio.PlayUiClick();
                 Open();
+            }
             else
                 MainActionRequested?.Invoke();
         }

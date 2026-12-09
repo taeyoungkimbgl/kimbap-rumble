@@ -21,7 +21,7 @@ namespace Scripts.Scenes.SystemScene
         {
             _view.ApplicationPauseChanged += OnApplicationPauseChanged;
             _view.ShutdownRequested += Dispose;
-            _stateMachine.ChangeSystemState(SystemStateType.PrepareGame);
+            _stateMachine.ChangeSystemState(SystemStateType.PrepareSystem);
         }
 
         public void Dispose()

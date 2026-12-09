@@ -9,6 +9,5 @@ namespace Scripts.Scenes.GameScene
     {
         public string Id { get; set; }
         internal PlayerSettingsData StartupPlayerSettings { get; set; }
-        internal bool Mute { get; set; }
     }
 }

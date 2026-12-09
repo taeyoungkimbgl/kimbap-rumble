@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
-using Scripts.Common.Features.Config;
 using Scripts.Common.Log;
 using Scripts.Scenes.GameScene.StateMachine;
 using Scripts.Scenes.SystemScene;
 using Scripts.Features.Dev;
 using Scripts.Features.Footer;
+using Scripts.Features.GameSettings;
 using Scripts.Features.OnlineTime;
 using Scripts.Features.CommonPopup;
-using Scripts.Features.PhotoComposition;
 using Scripts.Features.ResultScreen;
 using Scripts.Features.RewardReceipt;
 using VContainer;
@@ -17,14 +16,13 @@ using Scripts.Scenes.GameScene.StateMachine.Service;
 
 namespace Scripts.Scenes.GameScene
 {
-    public class GameScenePresenter : IInitializable, IStartable, IDisposable
+    public class GameScenePresenter : IInitializable, IPostStartable, IDisposable
     {
         [Inject] ILogService _log;
-        [Inject] IConfigService _configService;
         [Inject] GameSceneModel _model;
         [Inject] ISystemSceneService _systemSceneService;
         [Inject] IOnlineTimeService _onlineTime;
-        [Inject] IGameSceneService _service;
+        [Inject] IGameSettingsService _settings;
         [Inject] IStateMachineService _stateMachineService;
         [Inject] ICommonPopupService _commonPopupService;
         [Inject] IFooterService _footer;
@@ -32,13 +30,12 @@ namespace Scripts.Scenes.GameScene
         [Inject] GameSceneView _view;
         [Inject] IResultScreenService _result;
         [Inject] IRewardReceiptService _receipt;
-        [Inject] IPhotoCompositionService _photos;
 
         public void Initialize()
         {
             var settings = _systemSceneService.StartupPlayerSettings;
             _model.StartupPlayerSettings = settings;
-            _service.SetMute(settings.Mute);
+            _settings.Initialize(settings);
             _result.PreparationRequested += OnResultPreparationRequested;
             _onlineTime.OnlineTimeStatusChanged += OnOnlineTimeStatusChanged;
             _stateMachineService.ScreenChanging += OnScreenChanging;
@@ -48,27 +45,7 @@ namespace Scripts.Scenes.GameScene
             SetModalBlocked(_commonPopupService.IsVisible);
         }
 
-        public void Start()
-        {
-            var operation = _log.BeginOperation("App", "GameScenePresenter.Start",
-                "Initialize", "GameScene");
-            try
-            {
-                var bootMode = _configService.Mode;
-                _stateMachineService.ChangeGameState(GameStateType.RunInitialize);
-                _photos.PrepareOwnedThumbnails();
-                _stateMachineService.ChangeScreenState(ScreenStateType.Home);
-                operation.Complete(attributes: new Dictionary<string, object>
-                {
-                    ["BootMode"] = bootMode.ToString()
-                });
-            }
-            catch (Exception exception)
-            {
-                operation.Complete("Failed", LogLevelType.ERROR, exception);
-                throw;
-            }
-        }
+        public void PostStart() => _stateMachineService.ChangeGameState(GameStateType.PrepareSystem);
 
         public void Dispose()
         {

@@ -6,7 +6,7 @@ using VContainer.Unity;
 
 namespace Scripts.Common.Features.Config
 {
-    public class ConfigPresenter : IStartable
+    public class ConfigPresenter : IInitializable
     {
         [Inject] ConfigModel _model;
         [Inject] IConfigEnviourment _configEnviourment;
@@ -19,7 +19,7 @@ namespace Scripts.Common.Features.Config
             _showStartupFailure = showStartupFailure;
         }
 
-        void IStartable.Start()
+        void IInitializable.Initialize()
         {
             try
             {
@@ -29,7 +29,7 @@ namespace Scripts.Common.Features.Config
             catch (Exception exception)
             {
                 _model.InitializationFailure = ExceptionDispatchInfo.Capture(exception);
-                _log.Write(LogLevelType.ERROR, "Config", "ConfigPresenter.Start",
+                _log.Write(LogLevelType.ERROR, "Config", "ConfigPresenter.Initialize",
                     "InitializationFailed", exception: exception);
                 _showStartupFailure("We couldn't load the game's settings.", "Please close the game.");
             }

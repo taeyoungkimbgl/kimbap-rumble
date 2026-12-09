@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Scripts.Common.Log;
 using Scripts.Constants;
+using Scripts.Features.GameAudio;
 using Scripts.Features.DataGateway;
 using Scripts.Features.DataGateway.Data;
 using Scripts.Features.Localization;
@@ -16,6 +17,7 @@ namespace Scripts.Features.InventoryScreen
 {
     public sealed class InventoryScreenServiceImpl : IInventoryScreenService, IDisposable
     {
+        [Inject] IGameAudioService _audio;
         [Inject] InventoryScreenModel _model;
         [Inject] IDataGatewayService _data;
         [Inject] IOnlineTimeService _time;
@@ -53,19 +55,25 @@ namespace Scripts.Features.InventoryScreen
         public void SelectCategory(EquipmentType category)
         {
             if (_model.CanBrowse && category != _model.Category)
+            {
                 _model.SelectCategory(category);
+                _audio.PlayUiClick();
+            }
         }
 
         public void SelectEquipment(string equipmentId, EquipmentType category)
         {
-            if (_model.CanBrowse && category == _model.Category)
-                _model.SelectEquipment(equipmentId);
+            if (_model.CanBrowse && category == _model.Category && _model.SelectEquipment(equipmentId))
+                _audio.PlayUiClick();
         }
 
         public void Retry()
         {
             if (_model.Type == InventoryScreenType.LoadFailed)
+            {
+                _audio.PlayUiClick();
                 Load(_model.Category, null);
+            }
         }
 
         public void Equip()

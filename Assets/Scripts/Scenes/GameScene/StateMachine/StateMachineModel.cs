@@ -31,7 +31,7 @@ namespace Scripts.Scenes.GameScene.StateMachine
 
     public enum GameStateType
     {
-        RunInitialize,
+        PrepareSystem,
         Idle,
         ScreenOpen,
         Result,

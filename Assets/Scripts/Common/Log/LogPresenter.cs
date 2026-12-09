@@ -3,11 +3,11 @@ using VContainer.Unity;
 
 namespace Scripts.Common.Log
 {
-    internal sealed class LogPresenter : IStartable
+    internal sealed class LogPresenter : IInitializable
     {
         [Inject] ILogService _log;
 
-        void IStartable.Start()
+        void IInitializable.Initialize()
         {
             _log.Initialize(LogStartupContext.Session);
         }

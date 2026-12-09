@@ -1,4 +1,6 @@
 using Scripts.Features.Dev;
+using Scripts.Features.GameAudio;
+using Scripts.Features.GameSettings;
 using Scripts.Features.Header;
 using Scripts.Features.ResultScreen;
 using Scripts.Features.PhotoDetailScreen;
@@ -27,10 +29,13 @@ namespace Scripts.Scenes.GameScene
         [SerializeField] HeaderView _headerView;
         [SerializeField] FooterView _footerView;
         [SerializeField] DevView _devView;
+        [SerializeField] GameAudioView _gameAudioView;
 
         protected override void Configure(IContainerBuilder builder)
         {
             StateMachineInstaller.Register(builder);
+            GameSettingsInstaller.Register(builder);
+            GameAudioInstaller.Register(builder, _gameAudioView);
             DevInstaller.Register(builder, _devView);
             HeaderInstaller.Register(builder, _headerView);
             FooterInstaller.Register(builder, _footerView);

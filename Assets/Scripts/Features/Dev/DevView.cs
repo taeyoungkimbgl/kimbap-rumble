@@ -9,15 +9,7 @@ namespace Scripts.Features.Dev
     [DefaultExecutionOrder(-6000)]
     public sealed class DevView : BaseView
     {
-        private static readonly DevButtonType[] Buttons =
-        {
-            DevButtonType.DevToggleButton,
-            DevButtonType.ActionsToggleButton,
-            DevButtonType.LogsToggleButton,
-            DevButtonType.MonitorToggleButton,
-            DevButtonType.FinishRumbleDebugButton
-        };
-
+        [SerializeField] private DevButton[] _buttons;
         [SerializeField] private CanvasGroup _input;
         [SerializeField] private ScrollRect _actionsScroll;
         [SerializeField] private ScrollRect _logScroll;
@@ -28,14 +20,14 @@ namespace Scripts.Features.Dev
         {
             GetUI<DevText, DevTextType>(DevTextType.FinishRumbleDebugButtonLabel)
                 .SetText("FINISH RUMBLE (DEBUG)");
-            foreach (var key in Buttons)
-                GetUI<DevButton, DevButtonType>(key).SetListener(() => ButtonClicked?.Invoke(key));
+            foreach (var button in _buttons)
+                button.Clicked += OnButtonClicked;
         }
 
         public void UnbindButtons()
         {
-            foreach (var key in Buttons)
-                GetUI<DevButton, DevButtonType>(key).RemoveAllListeners();
+            foreach (var button in _buttons)
+                button.Clicked -= OnButtonClicked;
         }
 
         public void Render(DevModel model)
@@ -54,8 +46,7 @@ namespace Scripts.Features.Dev
             SetButtonSelected(DevButtonType.ActionsToggleButton, model.ActionsVisible);
             SetButtonSelected(DevButtonType.LogsToggleButton, model.LogsVisible);
             SetButtonSelected(DevButtonType.MonitorToggleButton, model.MonitorVisible);
-            GetUI<DevButton, DevButtonType>(DevButtonType.FinishRumbleDebugButton)
-                .SetActive(model.FinishRumbleAvailable);
+            FindButton(DevButtonType.FinishRumbleDebugButton).gameObject.SetActive(model.FinishRumbleAvailable);
 
             _input.interactable = model.InputEnabled;
             _input.blocksRaycasts = model.InputEnabled;
@@ -72,6 +63,10 @@ namespace Scripts.Features.Dev
             => GetUI<DevPanel, DevPanelType>(panel).IsEnabled = visible;
 
         private void SetButtonSelected(DevButtonType button, bool selected)
-            => GetUI<DevButton, DevButtonType>(button).SetSelected(selected);
+            => FindButton(button).SetSelected(selected);
+
+        private DevButton FindButton(DevButtonType type) => Array.Find(_buttons, button => button.Key == type);
+
+        private void OnButtonClicked(DevButtonType type) => ButtonClicked?.Invoke(type);
     }
 }

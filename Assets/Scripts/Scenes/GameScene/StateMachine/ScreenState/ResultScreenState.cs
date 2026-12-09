@@ -1,5 +1,6 @@
 using Scripts.Common.Core.StateMachine;
 using Scripts.Common.Log;
+using Scripts.Features.GameAudio;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.ResultScreen;
@@ -11,6 +12,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
 {
     public class ResultScreenState : IState<ScreenStateType>
     {
+        [Inject] IGameAudioService _audio;
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IResultScreenService _result;
@@ -62,7 +64,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             else if (_result.Type == ResultScreenType.SaveFailed || _result.Type == ResultScreenType.PreparationFailed)
                 _popup.Show(new MessagePopupContext(_result.Type == ResultScreenType.SaveFailed
                     ? "Couldn't save your rewards" : "Couldn't load your result", "Please try again.",
-                    "Retry", RetryResult, leftLabel: "Close"));
+                    "Retry", RetryResult, leftLabel: "Close", leftAction: _audio.PlayUiClick));
         }
 
         private void OnResultPhotoRequested()
@@ -71,12 +73,14 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _model.PhotoDetailId = _result.PhotoId;
             _model.PhotoDetailReturnScreen = ScreenStateType.Result;
             _navigation.ChangeScreenState(ScreenStateType.PhotoDetail);
+            _audio.PlayUiClick();
             RecordAction("ViewResultPhoto", "Destination=PhotoDetail");
         }
 
         private void OnContinue()
         {
             _navigation.ChangeScreenState(ScreenStateType.Home);
+            _audio.PlayUiClick();
             RecordAction("Continue", "Destination=Home");
         }
 

@@ -1,7 +1,7 @@
 using System;
+using Scripts.Features.Footer.Components;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Scripts.Features.Footer
 {
@@ -9,13 +9,13 @@ namespace Scripts.Features.Footer
     {
         [SerializeField] private GameObject _standardActions;
         [SerializeField] private GameObject _pagination;
-        [SerializeField] private Button _button1;
+        [SerializeField] private FooterButton _button1;
         [SerializeField] private TextMeshProUGUI _label1;
-        [SerializeField] private Button _button2;
+        [SerializeField] private FooterButton _button2;
         [SerializeField] private TextMeshProUGUI _label2;
-        [SerializeField] private Button _previous;
+        [SerializeField] private FooterButton _previous;
         [SerializeField] private TextMeshProUGUI _pageNumber;
-        [SerializeField] private Button _next;
+        [SerializeField] private FooterButton _next;
 
         public event Action FirstClicked;
         public event Action SecondClicked;

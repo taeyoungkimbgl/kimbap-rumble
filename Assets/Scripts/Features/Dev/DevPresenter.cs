@@ -1,5 +1,6 @@
 using System;
 using Scripts.Common.Features.Config;
+using Scripts.Features.GameAudio;
 using Scripts.Features.Dev.Components;
 using VContainer;
 using VContainer.Unity;
@@ -8,6 +9,7 @@ namespace Scripts.Features.Dev
 {
     public sealed class DevPresenter : IInitializable, IDisposable
     {
+        [Inject] IGameAudioService _audio;
         [Inject] IConfigService _configService;
         [Inject] DevModel _model;
         [Inject] DevView _view;
@@ -48,8 +50,9 @@ namespace Scripts.Features.Dev
                     break;
                 case DevButtonType.FinishRumbleDebugButton:
                     _model.RequestFinishRumble();
-                    break;
+                    return;
             }
+            _audio.PlayUiClick();
         }
     }
 }

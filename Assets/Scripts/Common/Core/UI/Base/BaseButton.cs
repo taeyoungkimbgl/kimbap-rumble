@@ -1,135 +1,48 @@
-using System;
-using TMPro;
-using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Assets.Scripts.Common.UI.Base
 {
-    public class BaseButton<T> : BaseText<T>, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, IPointerClickHandler where T : Enum
+    public class BaseButton : Button
     {
-        public bool EnableHighlight = true;
-        public virtual bool IsSetBtnKey => true;
+        private readonly HashSet<int> _pressedPointers = new();
 
-        Action onClick;
-        Image buttonImage;
-        Color originalColor;
+        public void CancelPendingClicks() => _pressedPointers.Clear();
 
-        bool isPressed;
-
-        protected override void Awake()
+        public override void OnPointerDown(PointerEventData eventData)
         {
-            base.Awake();
-            IsEnabled = true;
-
-            if (IsSetBtnKey)
-            {
-                gameObject.name = Key.ToString();
-            }
-            buttonImage = GetComponent<Image>();
-            if (buttonImage != null)
-            {
-                originalColor = buttonImage.color;
-            }
+            base.OnPointerDown(eventData);
+            if (eventData.button == PointerEventData.InputButton.Left && IsActive() && IsInteractable())
+                _pressedPointers.Add(eventData.pointerId);
         }
 
-        public void SetActive(bool value)
+        public override void OnPointerUp(PointerEventData eventData)
         {
-            gameObject.SetActive(value);
+            base.OnPointerUp(eventData);
+            if (eventData.button == PointerEventData.InputButton.Left
+                && ExecuteEvents.GetEventHandler<IPointerClickHandler>(eventData.pointerCurrentRaycast.gameObject) != gameObject)
+                _pressedPointers.Remove(eventData.pointerId);
         }
 
-        public bool IsEnabled
+        public override void OnPointerClick(PointerEventData eventData)
         {
-            get { return enabled; }
-            set
-            {
-                enabled = value;
-                SetActiveView(enabled);
-            }
+            if (eventData.button == PointerEventData.InputButton.Left && _pressedPointers.Remove(eventData.pointerId))
+                base.OnPointerClick(eventData);
         }
 
-        public void SetListener(Action action)
+        protected override void DoStateTransition(SelectionState state, bool instant)
         {
-            if (onClick != null)
-            {
-                RemoveAllListeners();
-            }
+            if (state == SelectionState.Disabled)
+                CancelPendingClicks();
 
-            onClick = action;
+            base.DoStateTransition(state, instant);
         }
 
-        public void RemoveAllListeners()
+        protected override void OnDisable()
         {
-            onClick = null;
+            CancelPendingClicks();
+            base.OnDisable();
         }
-
-        public void OnClick()
-        {
-            onClick?.Invoke();
-        }
-
-        public void OnPointerDown(PointerEventData eventData)
-        {
-            isPressed = true;
-            if (EnableHighlight && buttonImage != null)
-            {
-                buttonImage.color = originalColor * 0.9f;
-            }
-        }
-
-        public void OnPointerUp(PointerEventData eventData)
-        {
-            if (EnableHighlight && buttonImage != null)
-            {
-                buttonImage.color = originalColor;
-            }
-
-            isPressed = false;
-        }
-
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            onClick?.Invoke();
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            if (!isPressed) return;
-            isPressed = false;
-            if (EnableHighlight && buttonImage != null)
-            {
-                buttonImage.color = originalColor;
-            }
-        }
-
-        void SetActiveView(bool isActive)
-        {
-            foreach (Transform childTransform in GetComponentsInChildren<Transform>())
-            {
-
-                if (childTransform.GetComponent<TMP_Text>() == null)
-                {
-                    continue;
-                }
-
-                if (!childTransform.TryGetComponent<CanvasGroup>(out var canvasGroup))
-                {
-                    canvasGroup = childTransform.gameObject.AddComponent<CanvasGroup>();
-                }
-
-                canvasGroup.alpha = isActive ? 1.0f : 0.2f;
-                canvasGroup.interactable = isActive;
-                canvasGroup.blocksRaycasts = isActive;
-            }
-        }
-
-        public void SetColor(Color color)
-        {
-            color.a = originalColor.a;
-            originalColor = color;
-            buttonImage.color = color;
-        }
-
-
     }
 }

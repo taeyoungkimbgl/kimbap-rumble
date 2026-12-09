@@ -1,4 +1,5 @@
 using System;
+using Scripts.Features.ResultScreen.Components;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace Scripts.Features.ResultScreen
         [SerializeField] private GameObject _canvasRoot;
         [SerializeField] private RawImage _photo;
         [SerializeField] private TextMeshProUGUI _status;
-        [SerializeField] private Button _retry;
+        [SerializeField] private ResultScreenButton _retry;
         [SerializeField] private GameObject _empty;
         [SerializeField] private RectTransform _cardContainer;
         [SerializeField] private ResultScreenRewardView _cardPrefab;

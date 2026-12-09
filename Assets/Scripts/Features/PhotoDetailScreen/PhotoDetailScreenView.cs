@@ -1,4 +1,5 @@
 using System;
+using Scripts.Features.PhotoDetailScreen.Components;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ namespace Scripts.Features.PhotoDetailScreen
         [SerializeField] private GameObject _canvasRoot;
         [SerializeField] private RawImage _image;
         [SerializeField] private TextMeshProUGUI _status;
-        [SerializeField] private Button _retry;
+        [SerializeField] private PhotoDetailScreenButton _retry;
         public event Action RetryRequested;
         private void Awake()
         { _canvasRoot.SetActive(false); _retry.onClick.AddListener(OnRetry); }

@@ -16,7 +16,7 @@ namespace Scripts.Features.HomeScreen
         [SerializeField] private TextMeshProUGUI[] _equipmentNames;
         [SerializeField] private GameObject _characterRoot;
         [SerializeField] private Image[] _characterLayers;
-        [SerializeField] private Button _actionButton;
+        [SerializeField] private HomeScreenButton _actionButton;
         [SerializeField] private TextMeshProUGUI _actionLabel;
         [SerializeField] private GameObject _statusPanel;
         [SerializeField] private TextMeshProUGUI _progressLabel;

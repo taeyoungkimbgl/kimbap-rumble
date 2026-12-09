@@ -16,7 +16,7 @@ namespace Scripts.Scenes.GameScene.StateMachine
             builder.RegisterEntryPoint<StateMachinePresenter>();
             builder.RegisterEntryPoint<StateMachineUpdater>();
 
-            builder.Register<RunInitialize>(Lifetime.Singleton);
+            builder.Register<PrepareSystem>(Lifetime.Singleton);
             builder.Register<Idle>(Lifetime.Singleton);
             builder.Register<ScreenOpen>(Lifetime.Singleton);
             builder.Register<Result>(Lifetime.Singleton);

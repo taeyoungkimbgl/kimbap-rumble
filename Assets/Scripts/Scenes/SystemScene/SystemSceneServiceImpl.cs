@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Scripts.Common.Features.Config;
@@ -31,11 +32,16 @@ namespace Scripts.Scenes.SystemScene
         public PlayerSettingsData StartupPlayerSettings => _model.StartupPlayerSettings
             ?? throw new InvalidOperationException("Player settings have not been restored.");
 
-        public async Task PrepareGameAsync(CancellationToken cancellationToken)
+        public async Task PrepareSystemAsync(CancellationToken cancellationToken)
         {
-            _ = _config.Mode;
+            var bootMode = _config.Mode;
             if (!_localization.IsInitialized)
                 throw new InvalidOperationException("Localization has not been initialized.");
+
+            var saveRootPath = Application.persistentDataPath;
+            if (bootMode == BootType.Develop)
+                saveRootPath = Path.Combine(saveRootPath, "develop");
+            _dataGateway.Initialize(Application.streamingAssetsPath, saveRootPath);
 
             var settings = _dataGateway.ReadPlayerSettings();
             var confirmed = await _onlineTime.RefreshOnlineUtcAsync(cancellationToken);

@@ -1,15 +1,15 @@
 using System;
+using Scripts.Features.Header.Components;
 using Assets.Scripts.Common.UI.Base;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Scripts.Features.Header
 {
     public class HeaderView : BaseView
     {
         [SerializeField] private TextMeshProUGUI _title;
-        [SerializeField] private Button _backButton;
+        [SerializeField] private HeaderButton _backButton;
 
         public event Action BackClicked;
 

@@ -6,18 +6,18 @@ using VContainer.Unity;
 
 namespace Scripts.Scenes.SystemScene.StateMachine
 {
-    internal sealed class StateMachinePresenter : IStartable, IDisposable
+    internal sealed class StateMachinePresenter : IInitializable, IDisposable
     {
         [Inject] IStateMachineService _service;
 
-        [Inject] PrepareGame _prepareGame;
+        [Inject] PrepareSystem _prepareSystem;
         [Inject] LoadGameScene _loadGameScene;
         [Inject] Running _running;
         [Inject] StartupFailed _startupFailed;
 
-        public void Start()
+        public void Initialize()
         {
-            _service.RegisterSystemState(_prepareGame);
+            _service.RegisterSystemState(_prepareSystem);
             _service.RegisterSystemState(_loadGameScene);
             _service.RegisterSystemState(_running);
             _service.RegisterSystemState(_startupFailed);

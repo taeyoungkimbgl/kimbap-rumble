@@ -1,4 +1,5 @@
 using Scripts.Common.Core.StateMachine;
+using Scripts.Features.GameAudio;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
 using Scripts.Features.PhotoDetailScreen;
@@ -11,6 +12,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
 {
     public class PhotoDetailScreenState : IState<ScreenStateType>
     {
+        [Inject] IGameAudioService _audio;
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IPhotoDetailScreenService _detail;
@@ -42,7 +44,11 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _detail.Close();
         }
 
-        private void OnBackRequested() => _navigation.ChangeScreenState(_model.PhotoDetailReturnScreen);
+        private void OnBackRequested()
+        {
+            _navigation.ChangeScreenState(_model.PhotoDetailReturnScreen);
+            _audio.PlayUiClick();
+        }
 
         private void OnDetailChanged()
         {
@@ -68,6 +74,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
                 _result.Reset();
             }
             _navigation.ChangeScreenState(ScreenStateType.Album);
+            _audio.PlayUiClick();
         }
     }
 }
