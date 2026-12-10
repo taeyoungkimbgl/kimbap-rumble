@@ -897,26 +897,26 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &2200000012 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100008, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_CorrespondingSourceObject: {fileID: 762204002, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
   m_PrefabInstance: {fileID: 2200000010}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
 --- !u!114 &2200000013 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100012, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_CorrespondingSourceObject: {fileID: 762204003, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
   m_PrefabInstance: {fileID: 2200000010}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
 --- !u!114 &2200000014 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100016, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
@@ -928,17 +928,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9139b36e8714b23814f427ba364bea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupButton
---- !u!114 &2200000015 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100017, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
-  m_PrefabInstance: {fileID: 2200000010}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &2200000016 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100021, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
@@ -950,17 +939,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9139b36e8714b23814f427ba364bea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupButton
---- !u!114 &2200000017 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100022, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
-  m_PrefabInstance: {fileID: 2200000010}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2200000018
 GameObject:
   m_ObjectHideFlags: 0
@@ -1013,9 +991,7 @@ MonoBehaviour:
   _title: {fileID: 2200000012}
   _message: {fileID: 2200000013}
   _leftButton: {fileID: 2200000014}
-  _leftLabel: {fileID: 2200000015}
   _rightButton: {fileID: 2200000016}
-  _rightLabel: {fileID: 2200000017}
   _messageContent: {fileID: 2200000021}
   _settingsContent: {fileID: 2200000022}
   _firstTimeGuideContent: {fileID: 2200000023}
@@ -1024,32 +1000,50 @@ MonoBehaviour:
   _muteStateImage: {fileID: 2200000026}
   _guideImage: {fileID: 2200000027}
   _guideDescription: {fileID: 2200000028}
---- !u!1 &2200000021 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100131, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
-  m_PrefabInstance: {fileID: 2200000010}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2200000022 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100141, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
-  m_PrefabInstance: {fileID: 2200000010}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2200000023 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100151, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
-  m_PrefabInstance: {fileID: 2200000010}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2200000024 stripped
+--- !u!114 &2200000021 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100174, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_CorrespondingSourceObject: {fileID: 762204006, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
   m_PrefabInstance: {fileID: 2200000010}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Script: {fileID: 11500000, guid: 245b01c7a217453b88a056a61c3e6502, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupPanel
+--- !u!114 &2200000022 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 762204007, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_PrefabInstance: {fileID: 2200000010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b01c7a217453b88a056a61c3e6502, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupPanel
+--- !u!114 &2200000023 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 762204008, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_PrefabInstance: {fileID: 2200000010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b01c7a217453b88a056a61c3e6502, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupPanel
+--- !u!114 &2200000024 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 762204004, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_PrefabInstance: {fileID: 2200000010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
 --- !u!114 &2200000025 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100185, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
@@ -1063,37 +1057,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupButton
 --- !u!114 &2200000026 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100194, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_CorrespondingSourceObject: {fileID: 762204009, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
   m_PrefabInstance: {fileID: 2200000010}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1cce98ff1e5b41538acba1e7fa7c03ae, type: 3}
   m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupImage
 --- !u!114 &2200000027 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100204, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
-  m_PrefabInstance: {fileID: 2200000010}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &2200000028 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 100214, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_CorrespondingSourceObject: {fileID: 762204010, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
   m_PrefabInstance: {fileID: 2200000010}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Script: {fileID: 11500000, guid: 1cce98ff1e5b41538acba1e7fa7c03ae, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupImage
+--- !u!114 &2200000028 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 762204005, guid: bf19845319f051a4ad0b3866ca4f7106, type: 3}
+  m_PrefabInstance: {fileID: 2200000010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

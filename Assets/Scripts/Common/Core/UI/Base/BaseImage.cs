@@ -9,19 +9,25 @@ namespace Assets.Scripts.Common.UI.Base
     {
         private Image _image;
 
-        protected void Awake()
+        protected Image TargetImage
         {
-            _image = GetComponent<Image>();
+            get
+            {
+                if (_image == null)
+                    _image = GetComponent<Image>();
+
+                return _image;
+            }
         }
 
         public void SetSprite(Sprite sprite)
         {
-            _image.sprite = sprite;
+            TargetImage.sprite = sprite;
         }
 
         public void SetColor(Color color)
         {
-            _image.color = color;
+            TargetImage.color = color;
         }
 
         public void SetActive(bool value)

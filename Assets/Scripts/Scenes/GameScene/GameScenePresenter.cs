@@ -5,7 +5,6 @@ using Scripts.Scenes.GameScene.StateMachine;
 using Scripts.Scenes.SystemScene;
 using Scripts.Features.Dev;
 using Scripts.Features.Footer;
-using Scripts.Features.GameSettings;
 using Scripts.Features.OnlineTime;
 using Scripts.Features.CommonPopup;
 using Scripts.Features.ResultScreen;
@@ -22,7 +21,6 @@ namespace Scripts.Scenes.GameScene
         [Inject] GameSceneModel _model;
         [Inject] ISystemSceneService _systemSceneService;
         [Inject] IOnlineTimeService _onlineTime;
-        [Inject] IGameSettingsService _settings;
         [Inject] IStateMachineService _stateMachineService;
         [Inject] ICommonPopupService _commonPopupService;
         [Inject] IFooterService _footer;
@@ -33,9 +31,7 @@ namespace Scripts.Scenes.GameScene
 
         public void Initialize()
         {
-            var settings = _systemSceneService.StartupPlayerSettings;
-            _model.StartupPlayerSettings = settings;
-            _settings.Initialize(settings);
+            _model.StartupPlayerSettings = _systemSceneService.StartupPlayerSettings;
             _result.PreparationRequested += OnResultPreparationRequested;
             _onlineTime.OnlineTimeStatusChanged += OnOnlineTimeStatusChanged;
             _stateMachineService.ScreenChanging += OnScreenChanging;

@@ -1,9 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Scripts.Common.Core.StateMachine;
 using Scripts.Common.Log;
 using Scripts.Constants;
 using Scripts.Features.GameAudio;
+using Scripts.Features.GameSettings;
+using Scripts.Features.Localization;
 using Scripts.Features.Dev;
 using Scripts.Features.Footer;
 using Scripts.Features.Header;
@@ -21,6 +24,8 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
     public class HomeScreenState : IState<ScreenStateType>
     {
         [Inject] IGameAudioService _audio;
+        [Inject] IGameSettingsService _settings;
+        [Inject] ILocalizationService _localization;
         [Inject] IHeaderService _header;
         [Inject] IFooterService _footer;
         [Inject] IHomeScreenService _home;
@@ -70,6 +75,7 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
         public void Exit()
         {
             _footer.DiscardScreen();
+            _popup.Close();
             _request = 0;
             _actionPending = false;
             _rumbleStatus = null;
@@ -147,7 +153,8 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _dev.SetFinishRumbleAvailable(type == HomeScreenType.Running && _home.InputEnabled);
             var available = _home.InputEnabled && type != HomeScreenType.Loading
                 && type != HomeScreenType.LoadFailed && type != HomeScreenType.Starting;
-            _footer.Apply(new FooterContext(FooterType.Home, "ALBUM", available, OpenAlbum, "SETTINGS", false));
+            _footer.Apply(new FooterContext(FooterType.Home, "ALBUM", available, OpenAlbum,
+                _localization.GetText("ui.home.settings"), available, OpenSettings));
             _header.SetInputEnabled(_home.InputEnabled);
             if (type == HomeScreenType.Loading || type == HomeScreenType.Starting
                 || type == HomeScreenType.Connecting) _popup.CloseMessage();
@@ -264,6 +271,80 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
             _navigation.ChangeScreenState(ScreenStateType.Album);
             _audio.PlayUiClick();
             RecordAction("OpenAlbum", "Destination=Album");
+        }
+
+        private void OpenSettings()
+        {
+            ShowSettings();
+            _audio.PlayUiClick();
+            RecordAction("OpenSettings", $"Mute={_settings.Mute}");
+        }
+
+        private void ShowSettings()
+        {
+            _popup.Show(CommonPopupContext.ForSettings(
+                _localization.GetText("ui.settings.title"),
+                _localization.GetText("ui.settings.mute"),
+                _settings.Mute,
+                () => ChangeMute(!_settings.Mute),
+                _localization.GetText("ui.button.close"),
+                CloseSettings));
+        }
+
+        private void CloseSettings()
+        {
+            _popup.Close();
+            _audio.PlayUiClick();
+            RecordAction("CloseSettings", $"Mute={_settings.Mute}");
+        }
+
+        private void ChangeMute(bool mute, bool retry = false)
+        {
+            var operation = _log.BeginOperation("Settings",
+                nameof(HomeScreenState) + "." + nameof(ChangeMute),
+                retry ? "RetrySaveMute" : "SaveMute", "GameScene",
+                new Dictionary<string, object>
+                {
+                    ["RequestedMute"] = mute,
+                    ["PreviousMute"] = _settings.Mute
+                });
+            try
+            {
+                _settings.SetMute(mute);
+            }
+            catch (Exception exception)
+            {
+                operation.Complete("Failed", LogLevelType.ERROR, exception,
+                    new Dictionary<string, object> { ["RestoredMute"] = _settings.Mute });
+                _audio.PlayUiClick();
+                ShowSettingsSaveFailure(mute);
+                return;
+            }
+
+            operation.Complete(attributes:
+                new Dictionary<string, object> { ["Mute"] = _settings.Mute });
+            _audio.PlayUiClick();
+            ShowSettings();
+        }
+
+        private void ShowSettingsSaveFailure(bool requestedMute)
+        {
+            _popup.Show(CommonPopupContext.ForMessage(
+                _localization.GetText("ui.settings.save_title"),
+                _localization.GetText("ui.settings.save_message"),
+                _localization.GetText("ui.button.retry"),
+                () => ChangeMute(requestedMute, retry: true),
+                leftLabel: _localization.GetText("ui.button.close"),
+                leftAction: ReturnToSettings,
+                closeOnRight: false,
+                closeOnLeft: false));
+        }
+
+        private void ReturnToSettings()
+        {
+            ShowSettings();
+            _audio.PlayUiClick();
+            RecordAction("CloseSettingsSaveFailure", $"Mute={_settings.Mute}");
         }
 
         private void RetryHome()

@@ -10,4 +10,9 @@
       AND typeof(window_width) = 'integer' AND window_width BETWEEN 1 AND 2147483647
       AND typeof(window_height) = 'integer' AND window_height BETWEEN 1 AND 2147483647;
   </select>
+  <update id="update_mute">
+    UPDATE player_settings
+    SET mute = @mute
+    WHERE singleton_id = 1;
+  </update>
 </sql>

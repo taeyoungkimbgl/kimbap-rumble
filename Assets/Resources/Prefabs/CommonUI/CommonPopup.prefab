@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 100006}
   - component: {fileID: 100007}
   - component: {fileID: 100008}
+  - component: {fileID: 762204002}
   m_Layer: 5
   m_Name: TitleText
   m_TagString: Untagged
@@ -88,6 +89,7 @@ GameObject:
   - component: {fileID: 100010}
   - component: {fileID: 100011}
   - component: {fileID: 100012}
+  - component: {fileID: 762204003}
   m_Layer: 5
   m_Name: MessageText
   m_TagString: Untagged
@@ -468,6 +470,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100001, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
       insertIndex: -1
       addedObject: {fileID: 100016}
+    - targetCorrespondingSourceObject: {fileID: 100006, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 762204012}
   m_SourcePrefab: {fileID: 100100000, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
 --- !u!224 &100014 stripped
 RectTransform:
@@ -523,6 +528,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  _label: {fileID: 762204012}
 --- !u!114 &100017 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100009, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
@@ -654,6 +660,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100001, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
       insertIndex: -1
       addedObject: {fileID: 100021}
+    - targetCorrespondingSourceObject: {fileID: 100006, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 762204014}
   m_SourcePrefab: {fileID: 100100000, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
 --- !u!224 &100019 stripped
 RectTransform:
@@ -709,6 +718,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  _label: {fileID: 762204014}
 --- !u!114 &100022 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 100009, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
@@ -840,6 +850,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 100132}
+  - component: {fileID: 762204006}
   m_Layer: 5
   m_Name: MessageContent
   m_TagString: Untagged
@@ -876,6 +887,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 100142}
+  - component: {fileID: 762204007}
   m_Layer: 5
   m_Name: SettingsContent
   m_TagString: Untagged
@@ -912,6 +924,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 100152}
+  - component: {fileID: 762204008}
   m_Layer: 5
   m_Name: FirstTimeGuideContent
   m_TagString: Untagged
@@ -988,6 +1001,7 @@ GameObject:
   - component: {fileID: 100172}
   - component: {fileID: 100173}
   - component: {fileID: 100174}
+  - component: {fileID: 762204004}
   m_Layer: 5
   m_Name: MuteLabel
   m_TagString: Untagged
@@ -1244,6 +1258,7 @@ GameObject:
   - component: {fileID: 100192}
   - component: {fileID: 100193}
   - component: {fileID: 100194}
+  - component: {fileID: 762204009}
   m_Layer: 5
   m_Name: StateImage
   m_TagString: Untagged
@@ -1319,6 +1334,7 @@ GameObject:
   - component: {fileID: 100202}
   - component: {fileID: 100203}
   - component: {fileID: 100204}
+  - component: {fileID: 762204010}
   m_Layer: 5
   m_Name: GuideImage
   m_TagString: Untagged
@@ -1394,6 +1410,7 @@ GameObject:
   - component: {fileID: 100212}
   - component: {fileID: 100213}
   - component: {fileID: 100214}
+  - component: {fileID: 762204005}
   m_Layer: 5
   m_Name: DescriptionText
   m_TagString: Untagged
@@ -1540,3 +1557,156 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &762204002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
+  key: 0
+--- !u!114 &762204003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
+  key: 1
+--- !u!114 &762204004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
+  key: 4
+--- !u!114 &762204005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
+  key: 5
+--- !u!114 &762204006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b01c7a217453b88a056a61c3e6502, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupPanel
+  key: 0
+--- !u!114 &762204007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b01c7a217453b88a056a61c3e6502, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupPanel
+  key: 1
+--- !u!114 &762204008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b01c7a217453b88a056a61c3e6502, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupPanel
+  key: 2
+--- !u!114 &762204009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cce98ff1e5b41538acba1e7fa7c03ae, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupImage
+  key: 0
+--- !u!114 &762204010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cce98ff1e5b41538acba1e7fa7c03ae, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupImage
+  key: 1
+--- !u!1 &762204011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100006, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
+  m_PrefabInstance: {fileID: 100013}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &762204012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762204011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
+  key: 2
+--- !u!1 &762204013 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100006, guid: 73086b5ba06c51609a9039552bf6a471, type: 3}
+  m_PrefabInstance: {fileID: 100018}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &762204014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762204013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab44646138244808882fd309add29e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Scripts.Features.CommonPopup.Components.CommonPopupText
+  key: 3

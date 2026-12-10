@@ -239,6 +239,25 @@ namespace Scripts.Features.DataGateway
             return received;
         }
 
+        public void SaveMute(bool mute)
+        {
+            _saveWriter.SaveMute(mute);
+            _log.Write(new LogEntryData
+            {
+                Level = LogLevelType.INFO,
+                Category = "Settings",
+                Source = nameof(DataGatewayServiceImpl) + "." + nameof(SaveMute),
+                Event = "MuteSaved",
+                Result = "Succeeded",
+                Attributes = new Dictionary<string, object>
+                {
+                    ["DatabasePath"] = _model.SaveDatabasePath,
+                    ["Mute"] = mute,
+                    ["Transaction"] = "Committed"
+                }
+            });
+        }
+
         public void SaveLogicalUtc(long logicalUtcSeconds, long updatedUtcSeconds)
         {
             var operation = _log.BeginOperation("Clock", "DataGatewayServiceImpl.SaveLogicalUtc",

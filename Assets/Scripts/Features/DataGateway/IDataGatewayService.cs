@@ -32,6 +32,7 @@ namespace Scripts.Features.DataGateway
         IReadOnlyList<AlbumPhotoData> ReadAlbumPhotos();
         IReadOnlyList<DiscoveredLocationData> ReadDiscoveredLocations();
 
+        void SaveMute(bool mute);
         void SaveEquippedItem(EquippedItemData item, long? logicalUtcSeconds);
         void SaveActiveRumble(ActiveRumbleData rumble, long logicalUtcSeconds);
         bool ShortenRumbleCompletion(Guid rumbleId, long completesUtcSeconds);

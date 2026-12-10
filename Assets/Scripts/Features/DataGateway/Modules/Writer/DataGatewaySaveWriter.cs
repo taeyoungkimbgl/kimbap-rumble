@@ -13,6 +13,7 @@ namespace Scripts.Features.DataGateway.Modules.Writer
         [Inject] DataGatewayWriter _writer;
         [Inject] EquipmentReader _equipmentReader;
         [Inject] SaveMetadataWriter _saveMetadataWriter;
+        [Inject] PlayerSettingsWriter _playerSettingsWriter;
         [Inject] OwnedEquipmentWriter _ownedEquipmentWriter;
         [Inject] EquippedItemWriter _equippedItemWriter;
         [Inject] ActiveRumbleWriter _activeRumbleWriter;
@@ -161,6 +162,11 @@ namespace Scripts.Features.DataGateway.Modules.Writer
                 changed = true;
             });
             return (received, changed);
+        }
+
+        public void SaveMute(bool mute)
+        {
+            Execute(transaction => _playerSettingsWriter.UpdateMute(mute, transaction));
         }
 
         public void SaveLogicalUtc(long logicalUtcSeconds, long updatedUtcSeconds)

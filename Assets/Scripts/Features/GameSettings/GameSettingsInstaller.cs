@@ -1,4 +1,5 @@
 using VContainer;
+using VContainer.Unity;
 
 namespace Scripts.Features.GameSettings
 {
@@ -8,6 +9,7 @@ namespace Scripts.Features.GameSettings
         {
             builder.Register<GameSettingsModel>(Lifetime.Singleton);
             builder.Register<IGameSettingsService, GameSettingsServiceImpl>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<GameSettingsPresenter>();
         }
     }
 }

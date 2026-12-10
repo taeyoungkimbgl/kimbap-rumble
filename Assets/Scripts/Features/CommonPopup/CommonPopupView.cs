@@ -1,29 +1,25 @@
 using System;
 using Scripts.Features.CommonPopup.Components;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Scripts.Features.CommonPopup
 {
     public sealed class CommonPopupView : MonoBehaviour
     {
         [SerializeField] private GameObject _canvasRoot;
-        [SerializeField] private TextMeshProUGUI _title;
-        [SerializeField] private TextMeshProUGUI _message;
+        [SerializeField] private CommonPopupText _title;
+        [SerializeField] private CommonPopupText _message;
         [SerializeField] private CommonPopupButton _leftButton;
-        [SerializeField] private TextMeshProUGUI _leftLabel;
         [SerializeField] private CommonPopupButton _rightButton;
-        [SerializeField] private TextMeshProUGUI _rightLabel;
 
-        [SerializeField] private GameObject _messageContent;
-        [SerializeField] private GameObject _settingsContent;
-        [SerializeField] private GameObject _firstTimeGuideContent;
-        [SerializeField] private TextMeshProUGUI _muteLabel;
+        [SerializeField] private CommonPopupPanel _messageContent;
+        [SerializeField] private CommonPopupPanel _settingsContent;
+        [SerializeField] private CommonPopupPanel _firstTimeGuideContent;
+        [SerializeField] private CommonPopupText _muteLabel;
         [SerializeField] private CommonPopupButton _muteButton;
-        [SerializeField] private Image _muteStateImage;
-        [SerializeField] private Image _guideImage;
-        [SerializeField] private TextMeshProUGUI _guideDescription;
+        [SerializeField] private CommonPopupImage _muteStateImage;
+        [SerializeField] private CommonPopupImage _guideImage;
+        [SerializeField] private CommonPopupText _guideDescription;
 
         private static readonly Color AudioEnabledColor = new Color32(222, 222, 219, 255);
         private static readonly Color MutedColor = new Color32(49, 90, 67, 255);
@@ -47,36 +43,31 @@ namespace Scripts.Features.CommonPopup
             _muteButton.CancelPendingClicks();
             if (context == null)
             {
-                _guideImage.sprite = null;
-                _guideImage.enabled = false;
+                _guideImage.SetGuideSprite(null);
                 _canvasRoot.SetActive(false);
                 return;
             }
 
-            _title.text = context.Title;
-            _messageContent.SetActive(context.Type == CommonPopupType.Message);
-            _settingsContent.SetActive(context.Type == CommonPopupType.Settings);
-            _firstTimeGuideContent.SetActive(context.Type == CommonPopupType.FirstTimeGuide);
-            _leftButton.gameObject.SetActive(context.HasLeftButton);
-            _leftLabel.text = context.LeftLabel;
-            _leftButton.interactable = leftEnabled;
-            _rightLabel.text = context.RightLabel;
-            _rightButton.interactable = rightEnabled;
+            _title.SetText(context.Title);
+            _messageContent.IsEnabled = context.Type == CommonPopupType.Message;
+            _settingsContent.IsEnabled = context.Type == CommonPopupType.Settings;
+            _firstTimeGuideContent.IsEnabled = context.Type == CommonPopupType.FirstTimeGuide;
+            _leftButton.Render(context.LeftLabel, leftEnabled, context.HasLeftButton);
+            _rightButton.Render(context.RightLabel, rightEnabled);
 
             switch (context.Type)
             {
                 case CommonPopupType.Message:
-                    _message.text = context.Message;
+                    _message.SetText(context.Message);
                     break;
                 case CommonPopupType.Settings:
-                    _muteLabel.text = context.MuteLabel;
-                    _muteStateImage.color = context.Muted ? MutedColor : AudioEnabledColor;
+                    _muteLabel.SetText(context.MuteLabel);
+                    _muteStateImage.SetColor(context.Muted ? MutedColor : AudioEnabledColor);
                     _muteButton.interactable = context.MuteEnabled;
                     break;
                 case CommonPopupType.FirstTimeGuide:
-                    _guideDescription.text = context.GuideDescription;
-                    _guideImage.sprite = context.GuideImage;
-                    _guideImage.enabled = context.GuideImage != null;
+                    _guideDescription.SetText(context.GuideDescription);
+                    _guideImage.SetGuideSprite(context.GuideImage);
                     break;
             }
 

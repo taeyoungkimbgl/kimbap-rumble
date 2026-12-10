@@ -32,6 +32,7 @@ namespace Scripts.Features.DataGateway
             builder.Register<DiscoveredLocationReader>(Lifetime.Singleton);
 
             builder.Register<SaveMetadataWriter>(Lifetime.Singleton);
+            builder.Register<PlayerSettingsWriter>(Lifetime.Singleton);
             builder.Register<OwnedEquipmentWriter>(Lifetime.Singleton);
             builder.Register<EquippedItemWriter>(Lifetime.Singleton);
             builder.Register<ActiveRumbleWriter>(Lifetime.Singleton);

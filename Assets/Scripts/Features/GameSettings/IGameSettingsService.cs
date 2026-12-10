@@ -6,5 +6,6 @@ namespace Scripts.Features.GameSettings
     {
         bool Mute { get; }
         void Initialize(PlayerSettingsData settings);
+        void SetMute(bool mute);
     }
 }
