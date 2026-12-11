@@ -235,7 +235,6 @@ namespace Scripts.Scenes.GameScene.StateMachine.ScreenState
                     {
                         _model.VerifiedRumble = verified.Value;
                         _navigation.ChangeScreenState(ScreenStateType.Result);
-                        _audio.PlayUiClick();
                         RecordAction("ViewResult", "Result=Requested Destination=Result");
                     }
                     else

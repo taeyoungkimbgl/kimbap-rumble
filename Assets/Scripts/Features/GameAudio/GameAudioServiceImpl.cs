@@ -15,5 +15,17 @@ namespace Scripts.Features.GameAudio
             if (!_settings.Mute)
                 _model.RequestUiClick();
         }
+
+        public void PlayEquip()
+        {
+            if (!_settings.Mute)
+                _model.RequestEquip();
+        }
+
+        public void PlayReward()
+        {
+            if (!_settings.Mute)
+                _model.RequestReward();
+        }
     }
 }

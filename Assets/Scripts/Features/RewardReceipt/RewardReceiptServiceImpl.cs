@@ -2,6 +2,7 @@ using System;
 using Scripts.Common.Log;
 using Scripts.Features.DataGateway;
 using Scripts.Features.DataGateway.Data;
+using Scripts.Features.GameAudio;
 using VContainer;
 
 namespace Scripts.Features.RewardReceipt
@@ -10,9 +11,11 @@ namespace Scripts.Features.RewardReceipt
     {
         [Inject] IDataGatewayService _data;
         [Inject] ILogService _log;
+        [Inject] IGameAudioService _audio;
 
         public RewardReceiptResult Receive(Guid rumbleId, long confirmedUtcSeconds)
         {
+            var previous = _data.ReadActiveRumble();
             ActiveRumbleData received;
             try
             {
@@ -37,8 +40,12 @@ namespace Scripts.Features.RewardReceipt
                     "ReceiptRecovered", $"RumbleId={rumbleId:D}");
             }
 
-            return new RewardReceiptResult(received.AlbumPhotoId.Value, received.PhotoVariantId,
+            var result = new RewardReceiptResult(received.AlbumPhotoId.Value, received.PhotoVariantId,
                 received.RewardEquipmentIds);
+            if (previous is { IsReceived: false } && previous.RumbleId == rumbleId)
+                _audio.PlayReward();
+
+            return result;
         }
     }
 }

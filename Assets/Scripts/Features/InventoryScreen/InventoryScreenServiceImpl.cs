@@ -98,6 +98,7 @@ namespace Scripts.Features.InventoryScreen
             }
 
             _model.CompleteEquip(selected.EquipmentId);
+            _audio.PlayEquip();
         }
 
         public void RefreshIfNeeded()

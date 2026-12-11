@@ -13,12 +13,16 @@ namespace Scripts.Features.GameAudio
         {
             _model.BgmRequested += _view.PlayBgm;
             _model.UiClickRequested += _view.PlayUiClick;
+            _model.EquipRequested += _view.PlayEquip;
+            _model.RewardRequested += _view.PlayReward;
         }
 
         public void Dispose()
         {
             _model.BgmRequested -= _view.PlayBgm;
             _model.UiClickRequested -= _view.PlayUiClick;
+            _model.EquipRequested -= _view.PlayEquip;
+            _model.RewardRequested -= _view.PlayReward;
             _view.Stop();
         }
     }

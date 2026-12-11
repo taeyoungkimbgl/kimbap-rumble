@@ -4,5 +4,7 @@ namespace Scripts.Features.GameAudio
     {
         void PlayBgm();
         void PlayUiClick();
+        void PlayEquip();
+        void PlayReward();
     }
 }

@@ -6,6 +6,8 @@ namespace Scripts.Features.GameAudio
     {
         [SerializeField] AudioSource _bgm;
         [SerializeField] AudioSource _uiClick;
+        [SerializeField] AudioSource _equip;
+        [SerializeField] AudioSource _reward;
 
         internal void PlayBgm()
         {
@@ -14,6 +16,8 @@ namespace Scripts.Features.GameAudio
         }
 
         internal void PlayUiClick() => _uiClick.PlayOneShot(_uiClick.clip);
+        internal void PlayEquip() => _equip.PlayOneShot(_equip.clip);
+        internal void PlayReward() => _reward.PlayOneShot(_reward.clip);
 
         internal void Stop()
         {
@@ -21,6 +25,10 @@ namespace Scripts.Features.GameAudio
                 _bgm.Stop();
             if (_uiClick)
                 _uiClick.Stop();
+            if (_equip)
+                _equip.Stop();
+            if (_reward)
+                _reward.Stop();
         }
     }
 }
